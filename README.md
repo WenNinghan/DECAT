@@ -38,7 +38,7 @@ The program generates fingerprints and a deterministic split locally. Exact repr
 
 ## Files
 
-- `data/DECAT_Dataset_with_References.xlsx`: 1,626 original records with `NO.`, `Compounds`, `log k`, `pH`, and `Reference`.
+- `data/DECAT_Dataset_with_References.xlsx`: 1,636 curated records with `NO.`, `Compounds`, `log k`, `pH`, and `Reference`.
 - `core/locked_package/src/decat/`: model, data processing, training, inference, chemistry, evaluation, interpretation, and plotting source.
 - `core/locked_package/configs/`: model settings and fitted preprocessing parameters. `preprocessing.json` also contains the ordered training structures/names for applicability assessment and compound lookup information used by the website. These are public runtime resources, with no experimental target values or complete split lists.
 - `deployment/artifacts/`: neural checkpoints, residual model, and ensemble configuration.
