@@ -2,6 +2,7 @@
 
 import os
 import re
+import hashlib
 import io
 import base64
 import json
@@ -44,8 +45,20 @@ RDLogger.DisableLog("rdApp.warning")
 RDLogger.DisableLog("rdApp.info")
 
 
+def _artifact_cache_key() -> str:
+    h = hashlib.sha256()
+    for p in (
+        RUNTIME_CONFIG_PATH,
+        RUNTIME_REFERENCE_PATH,
+        DEPLOYMENT_ARTIFACTS / "top_checkpoints" / "top_checkpoint_ensemble.json",
+    ):
+        if p.is_file():
+            h.update(p.read_bytes())
+    return h.hexdigest()[:16]
+
+
 @st.cache_resource
-def load_predictor():
+def load_predictor(cache_key: str = ""):
     return inference.load_predictor(RUNTIME_PACKAGE, DEPLOYMENT_ARTIFACTS)
 
 
@@ -85,7 +98,7 @@ def classify_category27_from_smiles(smiles, manual_input=None):
 
 
 @st.cache_data(ttl=3600)
-def load_reference_dataset(config_path=None):
+def load_reference_dataset(config_path=None, cache_key: str = ""):
     try:
         config = json.loads(
             Path(config_path or RUNTIME_REFERENCE_PATH).read_text(encoding="utf-8")
@@ -1186,7 +1199,7 @@ def main():
     dataset_record = None
     if chemical_name.strip() and os.path.exists(reference_dataset_path):
         try:
-            ref_df = load_reference_dataset(reference_dataset_path)
+            ref_df = load_reference_dataset(reference_dataset_path, cache_key=_artifact_cache_key())
             dataset_record = find_compound_record(chemical_name, ref_df)
         except Exception:
             dataset_record = None
@@ -1708,7 +1721,7 @@ def main():
                     }
                 )
 
-        bundle, t_params, load_err = load_predictor()
+        bundle, t_params, load_err = load_predictor(cache_key=_artifact_cache_key())
         if bundle is None:
             step_events.append(
                 {
