@@ -23,7 +23,7 @@ python -m pip install -r deployment/requirements.txt
 python -m streamlit run deployment/streamlit_app.py
 ```
 
-On Linux, install the system packages in `packages.txt`. For Streamlit Community Cloud, select Python 3.13 and `deployment/streamlit_app.py` as the main file.
+On Linux, install the system packages in `packages.txt`. For Streamlit Community Cloud, select Python 3.13 and `deployment/streamlit_app.py` as the main file. The hosted app runs the DECAT-1636 (`INT_A_100pct_fcfp4_s242`) Top-5 ensemble with residual RF and Morgan-2048 applicability domain assessment, kept awake automatically every 4 hours by `.github/workflows/activate-app.yml`.
 
 ## Train
 

@@ -9,13 +9,15 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, Optional
 
+import joblib
 import numpy as np
 import torch
 from rdkit import Chem, DataStructs
 from rdkit.Chem import AllChem
 from sklearn.preprocessing import RobustScaler
 
-from .applicability import evaluate_ad_for_fingerprint
+from .applicability import evaluate_ad_for_fingerprint, evaluate_ad_for_smiles
+from .input_chemistry import build_multiscale_fp
 
 
 def _load_json_file(path: str) -> dict:
@@ -124,6 +126,10 @@ def configure_runtime(package: Path, config: dict) -> None:
             "DECAT_RUNTIME_CATEGORY_EMBED_DIM": "0",
         }
     )
+    for key, value in dict(config.get("runtime_env", {})).items():
+        environment[str(key)] = str(value)
+    for key, value in dict(config.get("environment", {})).items():
+        environment[str(key)] = str(value)
     os.environ.update(environment)
 
 
@@ -155,7 +161,7 @@ def predict_ensemble(bundle: Dict[str, object], x: np.ndarray) -> np.ndarray:
 
 
 def load_predictor(package_root: Path, artifacts_root: Path):
-    """Load the trained Top-3 ensemble and serialized residual RF."""
+    """Load the trained checkpoint ensemble and serialized residual RF."""
     package = Path(package_root).resolve()
     artifacts = Path(artifacts_root).resolve()
     config_path = package / "configs" / "decat.json"
@@ -180,12 +186,12 @@ def load_predictor(package_root: Path, artifacts_root: Path):
         states = list(ensemble.get("states", []))
         weights = np.asarray(ensemble.get("weights", []), dtype=np.float64)
         if (
-            len(states) != 3
-            or weights.shape != (3,)
+            len(states) < 1
+            or weights.shape != (len(states),)
             or not np.isclose(weights.sum(), 1.0)
         ):
             raise ValueError(
-                "The inference manifest must contain three normalized checkpoint weights."
+                "The inference manifest must contain normalized checkpoint weights."
             )
 
         configure_runtime(package, config)
@@ -232,33 +238,74 @@ def load_predictor(package_root: Path, artifacts_root: Path):
         residual_manifest = _load_json_file(str(residual_manifest_path))
         residual_models = []
         for filename in residual_manifest.get("files", []):
-            with (artifacts / "residual_rf" / str(filename)).open("rb") as handle:
-                residual_models.append(pickle.load(handle))
+            res_path = artifacts / "residual_rf" / str(filename)
+            if str(filename).lower().endswith(".joblib"):
+                loaded = joblib.load(res_path)
+                if isinstance(loaded, (list, tuple)):
+                    residual_models.extend(loaded)
+                else:
+                    residual_models.append(loaded)
+            else:
+                with res_path.open("rb") as handle:
+                    residual_models.append(pickle.load(handle))
         if not residual_models:
             raise ValueError(
                 "The inference bundle contains no serialized residual-RF model."
             )
 
-        ad_reference = preprocessing["ad_reference"]
-        train_fp_selected = _training_fingerprints(
-            ad_reference, fingerprint, selected_idx
-        )
         bundle = {
             "models": models,
             "ensemble_weights": weights,
             "dataset": dataset,
             "fp_bits": fp_bits,
+            "fp_spec": str(fingerprint.get("spec", "") or ""),
+            "fp_val_scale": str(fingerprint.get("val_scale", "raw") or "raw"),
             "selected_idx": selected_idx,
             "numeric_dim": int(dataset.num_dim),
             "residual_models": residual_models,
             "residual_feature_dim": int(len(selected_idx) + dataset.num_dim),
             "device": inference_device,
-            "train_fp_selected_bool": train_fp_selected,
-            "train_compounds": [record["compound"] for record in ad_reference],
-            "train_smiles": [record["smiles"] for record in ad_reference],
             "params": dict(config["params"]),
-            "model_label": "SEEN25-1626 Top-3 validation ensemble + serialized residual RF",
+            "model_label": "DECAT-1636 INT_A_100pct_fcfp4 (Top-5 ensemble + residual RF)",
         }
+
+        ad_meta = preprocessing.get("ad_reference_artifact")
+        if ad_meta:
+            ad_path = artifacts / str(ad_meta["path"])
+            if not ad_path.exists():
+                raise FileNotFoundError(
+                    f"AD reference artifact is missing: {ad_path}"
+                )
+            ad_npz = np.load(ad_path, allow_pickle=True)
+            n_ad_bits = int(ad_npz["n_bits"][0])
+            train_ad_bool = np.unpackbits(ad_npz["packed_bits"], axis=1)[
+                :, :n_ad_bits
+            ].astype(bool)
+            bundle.update(
+                {
+                    "train_ad_morgan2048_bool": train_ad_bool,
+                    "train_compounds": [
+                        str(x) for x in ad_npz["train_compounds"].tolist()
+                    ],
+                    "train_smiles": [str(x) for x in ad_npz["train_smiles"].tolist()],
+                    "ph_min": float(ad_npz["ph_min"][0]),
+                    "ph_max": float(ad_npz["ph_max"][0]),
+                    "strict_smax": float(ad_npz["strict_smax"][0]),
+                    "border_smax": float(ad_npz["border_smax"][0]),
+                }
+            )
+        else:
+            ad_reference = preprocessing["ad_reference"]
+            train_fp_selected = _training_fingerprints(
+                ad_reference, fingerprint, selected_idx
+            )
+            bundle.update(
+                {
+                    "train_fp_selected_bool": train_fp_selected,
+                    "train_compounds": [record["compound"] for record in ad_reference],
+                    "train_smiles": [record["smiles"] for record in ad_reference],
+                }
+            )
         return bundle, dict(config["params"]), ""
     except Exception as error:
         return None, None, str(error)
@@ -266,16 +313,29 @@ def load_predictor(package_root: Path, artifacts_root: Path):
 
 def predict(
     bundle: Dict[str, object],
-    fp_dense: np.ndarray,
+    fp_dense: Optional[np.ndarray],
     ph_value: float,
     category27_info: Optional[Dict[str, object]],
     canonical_smiles: str = "",
 ):
-    """Predict one sample using the Top-3 ensemble and residual RF."""
+    """Predict one sample using the checkpoint ensemble and residual RF."""
     dataset = bundle["dataset"]
     selected_idx = np.asarray(bundle["selected_idx"], dtype=int).reshape(-1)
     fp_bits = int(bundle["fp_bits"])
 
+    if bundle.get("fp_spec") and canonical_smiles:
+        rebuilt = build_multiscale_fp(
+            canonical_smiles,
+            str(bundle["fp_spec"]),
+            str(bundle.get("fp_val_scale", "raw")),
+        )
+        if rebuilt is None:
+            raise ValueError(
+                f"Invalid SMILES for multi-scale fingerprint: {canonical_smiles!r}"
+            )
+        fp_dense = rebuilt
+    if fp_dense is None:
+        raise ValueError("Fingerprint array is missing.")
     fp_dense = np.asarray(fp_dense, dtype=np.float32).reshape(-1)
     if fp_dense.size != fp_bits:
         raise ValueError(
@@ -296,14 +356,21 @@ def predict(
         raise ValueError("Residual input dimension does not match the trained model")
     external_x = fusion_features.reshape(1, -1)
     pred_raw_nn = float(predict_ensemble(bundle, external_x)[0])
-    residual_input = np.c_[external_x, [pred_raw_nn]]
+    residual_input = np.c_[
+        external_x.astype(np.float32), np.array([[pred_raw_nn]], dtype=np.float32)
+    ]
     residual = float(
         np.mean(
             [model.predict(residual_input)[0] for model in bundle["residual_models"]]
         )
     )
     pred_raw = pred_raw_nn + residual
-    ad_detail = evaluate_ad_for_fingerprint(bundle, fp_dense, ph_value=ph_value)
+    if "train_ad_morgan2048_bool" in bundle and canonical_smiles:
+        ad_detail = evaluate_ad_for_smiles(
+            bundle, canonical_smiles, ph_value=ph_value
+        )
+    else:
+        ad_detail = evaluate_ad_for_fingerprint(bundle, fp_dense, ph_value=ph_value)
     detail = {
         "pred_scaled": None,
         "fp_bits": fp_bits,

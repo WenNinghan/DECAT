@@ -34,6 +34,7 @@ from decat.inference import predict, predict_ensemble
 from decat.input_chemistry import (
     FP_SIZE,
     LOCKED_CATEGORY27_OPTIONS,
+    build_multiscale_fp,
     canonicalize_smiles,
     find_compound_record,
     normalize_category27_input,
@@ -1113,6 +1114,11 @@ def main():
             "true",
             "yes",
         }
+        paper_mode = str(query_params.get("paper_mode", "") or "").strip().lower() in {
+            "1",
+            "true",
+            "yes",
+        }
 
         # Oxidant system info box
         st.markdown(
@@ -1154,11 +1160,14 @@ def main():
             step=0.1,
             label_visibility="visible",
         )
-        category_choice = st.selectbox(
-            "Reaction class override",
-            options=["Automatic assignment"] + LOCKED_CATEGORY27_OPTIONS,
-            index=0,
-        )
+        if paper_mode:
+            category_choice = "Automatic assignment"
+        else:
+            category_choice = st.selectbox(
+                "Reaction class override",
+                options=["Automatic assignment"] + LOCKED_CATEGORY27_OPTIONS,
+                index=0,
+            )
         category_input = (
             "" if category_choice == "Automatic assignment" else category_choice
         )
@@ -1183,7 +1192,13 @@ def main():
             dataset_record = None
 
     dataset_source = "Reference dataset" if dataset_record else ""
-    preloaded_cas = dataset_record.get("cas") if dataset_record else None
+    raw_preloaded_cas = dataset_record.get("cas") if dataset_record else None
+    preloaded_cas = (
+        str(raw_preloaded_cas).strip()
+        if raw_preloaded_cas is not None
+        and str(raw_preloaded_cas).strip().lower() not in {"", "nan", "none", "null"}
+        else None
+    )
     if not preloaded_cas and auto_cas:
         preloaded_cas = auto_cas
     preloaded_smiles = dataset_record.get("smiles") if dataset_record else None
@@ -1241,7 +1256,7 @@ def main():
                         ✓ Fingerprint Generation
                     </div>
                     <div style="font-size: 16pt; font-weight: bold; color: #555; font-family: 'Times New Roman', Times, serif; line-height: 1.35; margin-left: 1.5rem;">
-                        Computing Morgan fingerprint...
+                        Computing multi-scale fingerprints...
                     </div>
                 </div>
                 """,
@@ -1267,7 +1282,7 @@ def main():
                         ✓ Model Prediction
                     </div>
                     <div style="font-size: 16pt; font-weight: bold; color: #555; font-family: 'Times New Roman', Times, serif; line-height: 1.35; margin-left: 1.5rem;">
-                        Running Transformer model...
+                        Running DECAT model...
                     </div>
                 </div>
                 """,
@@ -1582,10 +1597,13 @@ def main():
                         tone="warn",
                     )
 
-        category27_info = (
-            classify_category27_from_smiles(smiles, manual_input=category_input)
-            or category27_info
-        )
+        if category_input:
+            category27_info = (
+                classify_category27_from_smiles(smiles, manual_input=category_input)
+                or category27_info
+            )
+        elif not category27_info:
+            category27_info = classify_category27_from_smiles(smiles)
         if not category27_info:
             step_events.append(
                 {
@@ -1612,17 +1630,25 @@ def main():
         )
 
         target_fp_size = FP_SIZE
+        target_fp_spec = ""
+        target_fp_scale = "raw"
         try:
-            params_preview = json.loads(
-                RUNTIME_CONFIG_PATH.read_text(encoding="utf-8")
-            )["params"]
-            target_fp_size = int(params_preview["fp_bits"])
+            fp_meta = json.loads(
+                RUNTIME_REFERENCE_PATH.read_text(encoding="utf-8")
+            ).get("fingerprint", {})
+            if fp_meta:
+                target_fp_size = int(fp_meta.get("n_bits", target_fp_size))
+                target_fp_spec = str(fp_meta.get("spec", "") or "")
+                target_fp_scale = str(fp_meta.get("val_scale", "raw") or "raw")
         except (OSError, KeyError, TypeError, ValueError):
             pass
 
+        cano_smiles_for_fp = canonicalize_smiles(smiles)[0] or smiles
         fp = dataset_record.get("fingerprint") if dataset_record else None
-        if fp is not None and int(np.asarray(fp).reshape(-1).size) == int(
-            target_fp_size
+        if (
+            not target_fp_spec
+            and fp is not None
+            and int(np.asarray(fp).reshape(-1).size) == int(target_fp_size)
         ):
             fp = np.asarray(fp, dtype=np.float32).reshape(-1)
             step_events.append(
@@ -1635,7 +1661,7 @@ def main():
                 }
             )
         else:
-            if fp is not None:
+            if fp is not None and not target_fp_spec:
                 step_events.append(
                     {
                         "index": 5,
@@ -1645,7 +1671,14 @@ def main():
                         "message": f"The matched fingerprint length did not fit the required {target_fp_size} bits, so a new fingerprint was rebuilt.",
                     }
                 )
-            fp = smiles_to_fingerprint(smiles, fp_size=target_fp_size)
+            if target_fp_spec:
+                fp = build_multiscale_fp(
+                    cano_smiles_for_fp,
+                    fp_spec=target_fp_spec,
+                    fp_val_scale=target_fp_scale,
+                )
+            else:
+                fp = smiles_to_fingerprint(smiles, fp_size=target_fp_size)
             if fp is None:
                 step_events.append(
                     {
@@ -1664,13 +1697,14 @@ def main():
                 event.get("index") == 5 and event.get("tone") == "warn"
                 for event in step_events
             ):
+                fp_kind = "multi-scale" if target_fp_spec else "Morgan"
                 step_events.append(
                     {
                         "index": 5,
                         "title": "Fingerprint encoding",
                         "state": "Success",
                         "tone": "success",
-                        "message": f"Generated a {target_fp_size}-bit Morgan fingerprint from the resolved structure.",
+                        "message": f"Generated a {len(fp)}-bit {fp_kind} fingerprint from the resolved structure.",
                     }
                 )
 
@@ -1692,7 +1726,14 @@ def main():
 
         fp_bits_required = int(bundle["fp_bits"])
         if int(np.asarray(fp).reshape(-1).size) != fp_bits_required:
-            fp = smiles_to_fingerprint(smiles, fp_size=fp_bits_required)
+            if bundle.get("fp_spec"):
+                fp = build_multiscale_fp(
+                    cano_smiles_for_fp,
+                    fp_spec=str(bundle["fp_spec"]),
+                    fp_val_scale=str(bundle.get("fp_val_scale", "raw")),
+                )
+            else:
+                fp = smiles_to_fingerprint(smiles, fp_size=fp_bits_required)
             if fp is None:
                 step_events.append(
                     {
@@ -1713,7 +1754,7 @@ def main():
             fp_dense=fp,
             ph_value=ph_value,
             category27_info=category27_info,
-            canonical_smiles=canonicalize_smiles(smiles)[0],
+            canonical_smiles=cano_smiles_for_fp,
         )
         step_events.append(
             {

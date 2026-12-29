@@ -12,8 +12,8 @@ import numpy as np
 import pandas as pd
 import requests
 from bs4 import BeautifulSoup
-from rdkit import Chem
-from rdkit.Chem import rdFingerprintGenerator
+from rdkit import Chem, DataStructs
+from rdkit.Chem import AllChem, MACCSkeys, rdFingerprintGenerator
 
 FP_SIZE = 3147
 RADIUS = 2
@@ -267,6 +267,93 @@ def get_smiles_via_api(compound_name, cas_number=None):
             return smi
 
     return None
+
+
+def _compute_single_fp_block(mol, block_spec: str) -> np.ndarray:
+    """Compute one atom-mappable RDKit 2D fingerprint block."""
+    s = block_spec.strip().lower()
+    if s == "maccs_167":
+        bv = MACCSkeys.GenMACCSKeys(mol)
+        arr = np.zeros((167,), dtype=np.float32)
+        DataStructs.ConvertToNumpyArray(bv, arr)
+        return arr
+    if s.startswith("morgan_c_r"):
+        _, _, r_part, d_part = s.split("_")
+        radius, dim = int(r_part[1:]), int(d_part)
+        fp = AllChem.GetHashedMorganFingerprint(mol, radius, nBits=dim)
+        arr = np.zeros((dim,), dtype=np.float32)
+        for k, v in fp.GetNonzeroElements().items():
+            arr[k] = np.log1p(float(v))
+        return arr
+    if s.startswith("fcfp4_c_"):
+        dim = int(s.split("_")[2])
+        fp = AllChem.GetHashedMorganFingerprint(mol, 2, nBits=dim, useFeatures=True)
+        arr = np.zeros((dim,), dtype=np.float32)
+        for k, v in fp.GetNonzeroElements().items():
+            arr[k] = np.log1p(float(v))
+        return arr
+    if s.startswith("morgan_b_r"):
+        _, _, r_part, d_part = s.split("_")
+        radius, dim = int(r_part[1:]), int(d_part)
+        bv = AllChem.GetMorganFingerprintAsBitVect(mol, radius, nBits=dim)
+        arr = np.zeros((dim,), dtype=np.float32)
+        DataStructs.ConvertToNumpyArray(bv, arr)
+        return arr
+    if s.startswith("fcfp4_b_"):
+        dim = int(s.split("_")[2])
+        bv = AllChem.GetMorganFingerprintAsBitVect(mol, 2, nBits=dim, useFeatures=True)
+        arr = np.zeros((dim,), dtype=np.float32)
+        DataStructs.ConvertToNumpyArray(bv, arr)
+        return arr
+    if s.startswith("rdk") and "_" in s:
+        p_part, d_part = s.split("_")
+        max_path, dim = int(p_part[3:]), int(d_part)
+        bv = Chem.RDKFingerprint(mol, maxPath=max_path, fpSize=dim)
+        arr = np.zeros((dim,), dtype=np.float32)
+        DataStructs.ConvertToNumpyArray(bv, arr)
+        return arr
+    raise ValueError(f"Unsupported fingerprint block spec: {block_spec!r}")
+
+
+def build_multiscale_fp(
+    smiles: str,
+    fp_spec: str = "maccs_167+morgan_c_r2_2048+fcfp4_c_1024+rdk5_1024",
+    fp_val_scale: str = "raw",
+) -> Optional[np.ndarray]:
+    """Compute the locked 4-block 4,263-bit multi-scale fingerprint identically to training."""
+    if pd.isna(smiles) or str(smiles).strip() == "":
+        return None
+    smi_clean = "".join(
+        str(smiles).replace("\u200b", "").replace("\ufeff", "").split()
+    )
+    mol = Chem.MolFromSmiles(smi_clean)
+    if mol is None:
+        return None
+    spec_norm = "+".join(p.strip().lower() for p in fp_spec.split("+") if p.strip())
+    blocks = [_compute_single_fp_block(mol, p) for p in spec_norm.split("+")]
+    vec = (
+        np.concatenate(blocks, axis=0).astype(np.float32)
+        if len(blocks) > 1
+        else blocks[0]
+    )
+    if str(fp_val_scale or "raw").strip().lower() == "unit_log1p":
+        vec = np.where(vec > 0.0, vec / (1.0 + vec) * 2.0, 0.0).astype(np.float32)
+        vec = np.clip(vec, 0.0, 1.0).astype(np.float32)
+    return vec
+
+
+def _clean_optional_text(value) -> Optional[str]:
+    if value is None:
+        return None
+    try:
+        if pd.isna(value):
+            return None
+    except Exception:
+        pass
+    text = str(value).replace("\u200b", "").replace("\ufeff", "").strip()
+    if not text or text.lower() in {"nan", "none", "null"}:
+        return None
+    return text
 
 
 def smiles_to_fingerprint(smiles, fp_size=FP_SIZE):
@@ -607,8 +694,8 @@ def find_compound_record(name, df):
             fp_vec = None
 
     return {
-        "cas": row.get("cas"),
-        "smiles": row.get("smiles"),
+        "cas": _clean_optional_text(row.get("cas")),
+        "smiles": _clean_optional_text(row.get("smiles")),
         "fingerprint": fp_vec,
         "category27_info": category27_info,
     }

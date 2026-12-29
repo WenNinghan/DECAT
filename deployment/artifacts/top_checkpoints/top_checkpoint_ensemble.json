@@ -1,18 +1,32 @@
 {
+  "model_id": "INT_A_100pct_fcfp4_s242",
   "states": [
     {
-      "file": "top1_epoch33.pth"
+      "file": "top1.pth",
+      "epoch": 68
     },
     {
-      "file": "top2_epoch31.pth"
+      "file": "top2.pth",
+      "epoch": 61
     },
     {
-      "file": "top3_epoch21.pth"
+      "file": "top3.pth",
+      "epoch": 57
+    },
+    {
+      "file": "top4.pth",
+      "epoch": 53
+    },
+    {
+      "file": "top5.pth",
+      "epoch": 45
     }
   ],
   "weights": [
-    0.4380437565820392,
-    0.330062876219839,
-    0.23189336719812184
+    0.21504732986574085,
+    0.21386558140673959,
+    0.20637444127277357,
+    0.19697883055334858,
+    0.1677338169013975
   ]
 }
