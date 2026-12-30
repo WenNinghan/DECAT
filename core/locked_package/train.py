@@ -30,6 +30,11 @@ def verify_package(package_root: Path, config: dict) -> None:
             raise ValueError(
                 f"{label} SHA-256 mismatch: expected {expected}, got {actual}"
             )
+    fixed_split_rel = config.get("split", {}).get("fixed_split_path")
+    if fixed_split_rel:
+        fixed_split_file = (package_root / fixed_split_rel).resolve()
+        if not fixed_split_file.is_file():
+            raise FileNotFoundError(f"fixed split not found: {fixed_split_file}")
     print("Package integrity OK.", flush=True)
 
 
@@ -43,7 +48,7 @@ def main() -> None:
     parser.add_argument(
         "--inputs",
         type=Path,
-        help="UTF-8 CSV with NO., SMILES, category27_label and optional CAS; required for training.",
+        help="Optional UTF-8 CSV override (NO., SMILES, category27_label, optional CAS); by default read directly from the self-contained workbook.",
     )
     parser.add_argument(
         "--output-root", type=Path, help="Directory for local training outputs."
@@ -55,10 +60,8 @@ def main() -> None:
     verify_package(package_root, config)
     for key, value in config["environment"].items():
         os.environ.setdefault(key, str(value))
-    if not args.inputs:
-        if args.verify_only:
-            return
-        parser.error("Training requires --inputs with structures and category labels.")
+    if args.verify_only and not args.inputs:
+        return
     output_root = (
         args.output_root.resolve()
         if args.output_root
@@ -67,11 +70,18 @@ def main() -> None:
     sys.path.insert(0, str(package_root / "src"))
     from decat.data.inputs import prepare_training_inputs
 
+    fixed_split_rel = config.get("split", {}).get("fixed_split_path")
+    fixed_split_path = (
+        (package_root / fixed_split_rel).resolve()
+        if (args.inputs is None and fixed_split_rel)
+        else None
+    )
     data_path, split_path = prepare_training_inputs(
         (package_root / config["data"]["path"]).resolve(),
-        args.inputs.resolve(),
+        args.inputs.resolve() if args.inputs else None,
         output_root,
         search_seeds=int(config["split"]["search_seeds"]),
+        fixed_split_path=fixed_split_path,
     )
     print(f"Training inputs and split prepared in {data_path.parent}", flush=True)
     if args.verify_only:

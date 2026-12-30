@@ -33,16 +33,23 @@ def _record_ids(values: pd.Series, source: str) -> pd.Series:
     return identifiers
 
 
-def load_training_inputs(workbook_path: Path, inputs_path: Path) -> pd.DataFrame:
+def load_training_inputs(
+    workbook_path: Path, inputs_path: Path | None = None
+) -> pd.DataFrame:
     """Preserve workbook measurements/order and attach validated structures/classes.
 
-    The supplied UTF-8 CSV contains NO., SMILES, category27_label and optionally
-    CAS. It must cover every workbook record exactly once. Measurements can only
-    come from the original workbook; the supplemental CSV cannot replace them.
+    When inputs_path is None, SMILES, category27_label, and optional CAS are read
+    directly from the self-contained workbook. When inputs_path is provided, the
+    supplied UTF-8 CSV (NO., SMILES, category27_label, optional CAS) must cover
+    every workbook record exactly once and cannot replace workbook measurements.
     """
     original = pd.read_excel(workbook_path, engine="openpyxl")
-    if tuple(original.columns) != WORKBOOK_COLUMNS:
-        raise ValueError(f"The original workbook must have columns {WORKBOOK_COLUMNS}.")
+    missing_wb = set(WORKBOOK_COLUMNS) - set(original.columns)
+    if missing_wb:
+        raise ValueError(
+            f"The original workbook is missing required columns {sorted(missing_wb)}; "
+            f"expected at least {WORKBOOK_COLUMNS}."
+        )
     original_ids = _record_ids(original["NO."], "Original workbook")
     for column in ("log k", "pH"):
         measured = pd.to_numeric(original[column], errors="raise")
@@ -51,25 +58,38 @@ def load_training_inputs(workbook_path: Path, inputs_path: Path) -> pd.DataFrame
                 f"Original workbook: {column} contains missing/nonfinite values."
             )
 
-    supplied = pd.read_csv(
-        inputs_path, encoding="utf-8-sig", dtype=str, keep_default_na=False
-    )
-    missing = set(INPUT_COLUMNS) - set(supplied.columns)
-    unexpected = set(supplied.columns) - {*INPUT_COLUMNS, "CAS"}
-    if missing or unexpected:
-        raise ValueError(
-            f"Inputs CSV columns: missing={sorted(missing)}, unexpected={sorted(unexpected)}; "
-            "provide NO., SMILES, category27_label and optional CAS."
+    if inputs_path is None:
+        missing_emb = {"SMILES", "category27_label"} - set(original.columns)
+        if missing_emb:
+            raise ValueError(
+                f"Workbook is missing embedded columns {sorted(missing_emb)}; "
+                "supply --inputs CSV with NO., SMILES, category27_label and optional CAS."
+            )
+        aligned = original.copy()
+        aligned["SMILES"] = aligned["SMILES"].fillna("").astype(str)
+        aligned["category27_label"] = aligned["category27_label"].fillna("").astype(str)
+        if "CAS" in aligned.columns:
+            aligned["CAS"] = aligned["CAS"].fillna("").astype(str)
+    else:
+        supplied = pd.read_csv(
+            inputs_path, encoding="utf-8-sig", dtype=str, keep_default_na=False
         )
-    supplied_ids = _record_ids(supplied["NO."], "Inputs CSV")
-    missing_ids = sorted(set(original_ids) - set(supplied_ids))
-    extra_ids = sorted(set(supplied_ids) - set(original_ids))
-    if missing_ids or extra_ids:
-        raise ValueError(
-            f"Inputs CSV identifier coverage: missing={missing_ids}, extra={extra_ids}."
-        )
-    supplied.index = supplied_ids
-    aligned = supplied.loc[original_ids].reset_index(drop=True)
+        missing = set(INPUT_COLUMNS) - set(supplied.columns)
+        unexpected = set(supplied.columns) - {*INPUT_COLUMNS, "CAS"}
+        if missing or unexpected:
+            raise ValueError(
+                f"Inputs CSV columns: missing={sorted(missing)}, unexpected={sorted(unexpected)}; "
+                "provide NO., SMILES, category27_label and optional CAS."
+            )
+        supplied_ids = _record_ids(supplied["NO."], "Inputs CSV")
+        missing_ids = sorted(set(original_ids) - set(supplied_ids))
+        extra_ids = sorted(set(supplied_ids) - set(original_ids))
+        if missing_ids or extra_ids:
+            raise ValueError(
+                f"Inputs CSV identifier coverage: missing={missing_ids}, extra={extra_ids}."
+            )
+        supplied.index = supplied_ids
+        aligned = supplied.loc[original_ids].reset_index(drop=True)
     structures = aligned["SMILES"].map(
         lambda value: "".join(value.replace("\u200b", "").replace("\ufeff", "").split())
     )
@@ -108,12 +128,13 @@ def load_training_inputs(workbook_path: Path, inputs_path: Path) -> pd.DataFrame
 
 def prepare_training_inputs(
     workbook_path: Path,
-    inputs_path: Path,
+    inputs_path: Path | None,
     output_root: Path,
     *,
     search_seeds: int = 512,
+    fixed_split_path: Path | None = None,
 ) -> tuple[Path, Path]:
-    """Write model inputs and an algorithmic split into local training outputs."""
+    """Write model inputs and either the locked split or an algorithmic split."""
     from .splitting import build_condition_split
 
     dataframe = load_training_inputs(workbook_path, inputs_path)
@@ -124,17 +145,37 @@ def prepare_training_inputs(
     dataframe.to_csv(data_path, index=False, encoding="utf-8", lineterminator="\n")
     # Use the same CSV parser as the dataset and original split generator.
     active_dataframe = pd.read_csv(data_path, encoding="utf-8-sig", low_memory=False)
-    payload = build_condition_split(active_dataframe, search_seeds=search_seeds)
-    payload.update(
+    if fixed_split_path is not None:
+        payload = json.loads(Path(fixed_split_path).read_text(encoding="utf-8-sig"))
+        parts = [
+            np.asarray(payload.get(k, []), dtype=int)
+            for k in ("train_idx", "val_idx", "test_idx")
+        ]
+        all_idx = np.concatenate(parts)
+        n_rows = len(active_dataframe)
+        if (
+            any(p.size == 0 for p in parts)
+            or all_idx.size != n_rows
+            or np.unique(all_idx).size != n_rows
+            or not np.array_equal(np.sort(all_idx), np.arange(n_rows))
+        ):
+            raise ValueError(
+                "Fixed split indices must be nonempty, disjoint, and cover every row once."
+            )
+    else:
+        payload = build_condition_split(active_dataframe, search_seeds=search_seeds)
+    meta = dict(
         source_csv=data_path.name,
         source_sha256=hashlib.sha256(data_path.read_bytes()).hexdigest(),
         original_workbook_sha256=hashlib.sha256(
             Path(workbook_path).read_bytes()
         ).hexdigest(),
-        supplied_inputs_sha256=hashlib.sha256(
-            Path(inputs_path).read_bytes()
-        ).hexdigest(),
     )
+    if inputs_path is not None:
+        meta["supplied_inputs_sha256"] = hashlib.sha256(
+            Path(inputs_path).read_bytes()
+        ).hexdigest()
+    payload.update(meta)
     split_path.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",

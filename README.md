@@ -27,22 +27,27 @@ On Linux, install the system packages in `packages.txt`. For Streamlit Community
 
 ## Train
 
-Supply a CSV containing `NO.`, `SMILES`, and `category27_label`, with one row per original record. `NO.` must match the identifiers in the workbook. Labels use the model's class vocabulary in `core/locked_package/configs/preprocessing.json`; `CAS` is optional. Experimental values are read from the original workbook.
+The curated 1,636-record dataset (`data/DECAT_Dataset_with_References.xlsx` and `data/DECAT_Dataset_1636.csv`) is self-contained and includes `NO.`, `Compounds`, `CAS`, `SMILES`, `category27_label`, `log k`, `pH`, `pH_imputed`, `Temperature_C`, `Rate_Constant_Type`, `Reference`, `Split_RecordLevel`, and `Mol_Group_ID`.
 
 ```shell
 python core/locked_package/train.py --verify-only
-python core/locked_package/train.py --inputs molecular_inputs.csv --output-root outputs/training
+python core/locked_package/train.py --output-root outputs/training
 ```
 
-The program generates fingerprints and a deterministic split locally. Exact reproduction of the original training requires the original molecular structures and class assignments. Generated inputs, splits, and training outputs are excluded from Git.
+You can also pass `--inputs molecular_inputs.csv` (`NO.`, `SMILES`, `category27_label`, and optional `CAS`) to override structures/labels while preserving the workbook measurements. The program generates fingerprints and validates the deterministic split locally; local training outputs are excluded from Git.
 
 ## Files
 
-- `data/DECAT_Dataset_with_References.xlsx`: 1,636 curated records with `NO.`, `Compounds`, `log k`, `pH`, and `Reference`.
+- `data/DECAT_Dataset_with_References.xlsx` and `data/DECAT_Dataset_1636.csv`: 1,636 curated aqueous-phase ozone reaction kinetic records (13 columns: `NO.`, `Compounds`, `CAS`, `SMILES`, `category27_label`, `log k`, `pH`, `pH_imputed`, `Temperature_C`, `Rate_Constant_Type`, `Reference`, `Split_RecordLevel`, `Mol_Group_ID`).
+- `data/splits/fixed_split_record_level_seed292_1636.json`: locked record-level holdout split (`1,223` train / `199` validation / `214` test, seed 292).
+- `data/splits/compound_disjoint_5split_75_125_125_1636.json`: five stratified compound-disjoint splits (`75:12.5:12.5`, 1,024 pooled test records across 585 unique molecular groups).
+- `data/external_validation_20_v2.csv`: independent 20-pollutant pH 7.0 external validation benchmark (ten-key zero-overlap, `INT_A_10s nn+res.RF` and seven baseline predictions).
+- `data/hts_ad_screening_summary_1636.csv`: applicability-domain high-throughput pollutant-library screening summary counts.
 - `core/locked_package/src/decat/`: model, data processing, training, inference, chemistry, evaluation, interpretation, and plotting source.
-- `core/locked_package/configs/`: model settings and fitted preprocessing parameters. `preprocessing.json` also contains the ordered training structures/names for applicability assessment and compound lookup information used by the website. These are public runtime resources, with no experimental target values or complete split lists.
+- `core/locked_package/configs/`: model settings and fitted preprocessing parameters.
 - `deployment/artifacts/`: neural checkpoints, residual model, and ensemble configuration.
 - `deployment/data/category_overrides.csv`: structure-to-class assignments needed by the predictor.
+- `SHA256SUMS.txt`: SHA-256 checksums for all public datasets, fixed splits, configs, and deployment artifacts.
 
 Archived releases are available on [Zenodo](https://doi.org/10.5281/zenodo.21922104).
 
