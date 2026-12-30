@@ -41,7 +41,7 @@ class FingerprintReactionDataset(Dataset):
     @staticmethod
     def _build_cache_key(
         csv_path: str, max_fp_bits: int
-    ) -> Tuple[str, int, int, int, int]:
+    ) -> Tuple[str, int, int, int, int, str, str]:
         abs_path = os.path.abspath(csv_path)
         try:
             stat = os.stat(abs_path)
@@ -57,7 +57,19 @@ class FingerprintReactionDataset(Dataset):
                 False,
             )
         )
-        return (abs_path, int(max_fp_bits), mtime_ns, size, aggregate_duplicates)
+        fp_spec = str(_config._env_value("DECAT_RUNTIME_FP_SPEC", None, "")).strip()
+        fp_val_scale = str(
+            _config._env_value("DECAT_RUNTIME_FP_VAL_SCALE", None, "raw")
+        ).strip()
+        return (
+            abs_path,
+            int(max_fp_bits),
+            mtime_ns,
+            size,
+            aggregate_duplicates,
+            fp_spec,
+            fp_val_scale,
+        )
 
     @staticmethod
     def _cache_store(
@@ -171,6 +183,20 @@ class FingerprintReactionDataset(Dataset):
                 _config._env_value("DECAT_RUNTIME_MORGAN_RADIUS", None, "2")
             )
             morgan_radius = max(1, min(4, morgan_radius))
+            fp_spec_env = str(
+                _config._env_value("DECAT_RUNTIME_FP_SPEC", None, "")
+            ).strip()
+            fp_val_scale = str(
+                _config._env_value("DECAT_RUNTIME_FP_VAL_SCALE", None, "raw")
+            ).strip()
+            default_multiscale_spec = (
+                "maccs_167+morgan_c_r2_2048+fcfp4_c_1024+rdk5_1024"
+            )
+            active_fp_spec = fp_spec_env or (
+                default_multiscale_spec if int(max_fp_bits) == 4263 else ""
+            )
+            if active_fp_spec:
+                from ..input_chemistry import build_multiscale_fp
             fps_list = []
             descriptor_list = []
             keep_idx = []
@@ -178,11 +204,23 @@ class FingerprintReactionDataset(Dataset):
                 mol = Chem.MolFromSmiles(smi)
                 if mol is None:
                     continue
-                fp = AllChem.GetMorganFingerprintAsBitVect(
-                    mol, morgan_radius, int(max_fp_bits)
-                )
-                arr = np.zeros((int(max_fp_bits),), dtype=np.int8)
-                Chem.DataStructs.ConvertToNumpyArray(fp, arr)
+                if active_fp_spec:
+                    arr = build_multiscale_fp(
+                        smi, fp_spec=active_fp_spec, fp_val_scale=fp_val_scale
+                    )
+                    if arr is None:
+                        continue
+                    if arr.shape[0] != int(max_fp_bits):
+                        raise ValueError(
+                            f"Multi-scale fingerprint dim mismatch: spec={active_fp_spec!r} gave {arr.shape[0]}, expected {int(max_fp_bits)}"
+                        )
+                    arr = arr.astype(np.float32)
+                else:
+                    fp = AllChem.GetMorganFingerprintAsBitVect(
+                        mol, morgan_radius, int(max_fp_bits)
+                    )
+                    arr = np.zeros((int(max_fp_bits),), dtype=np.int8)
+                    Chem.DataStructs.ConvertToNumpyArray(fp, arr)
                 fps_list.append(arr)
                 if use_global_descriptors:
                     descriptor_list.append(

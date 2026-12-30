@@ -61,18 +61,18 @@ def _setdefault_env(name: str, value) -> None:
 
 
 space = [
-    Integer(2048, 4096, name="fp_bits"),
-    Integer(192, 1200, name="topk_features"),
+    Integer(2048, 4263, name="fp_bits"),
+    Integer(192, 2048, name="topk_features"),
     Integer(128, 384, name="d_model"),
     Integer(16, 64, name="batch_size"),
     Real(1e-05, 0.003, prior="log-uniform", name="lr"),
     Real(1e-05, 0.008, prior="log-uniform", name="weight_decay"),
     Real(0.01, 0.25, prior="uniform", name="dropout"),
-    Integer(48, 160, name="max_fp_tokens"),
+    Integer(48, 256, name="max_fp_tokens"),
     Integer(1, 3, name="n_layers"),
     Categorical([2, 4, 8], name="n_heads"),
     Categorical(["dual"], name="model_mode"),
-    Categorical(["rf", "f_regression"], name="fp_select_method"),
+    Categorical(["rf", "f_regression", "et_sqrt"], name="fp_select_method"),
     Categorical([False, True], name="enable_chem_attn_bias"),
     Categorical([False, True], name="norm_first"),
     Integer(1, 5, name="topk_ckpt_ensemble"),
@@ -104,7 +104,7 @@ def _params_to_bo_vector(params: Dict[str, object]) -> Optional[list]:
             .strip()
             .lower()
         )
-        if fp_select_method not in {"rf", "f_regression"}:
+        if fp_select_method not in {"rf", "f_regression", "et_sqrt"}:
             fp_select_method = "rf"
         vec = [
             int(params.get("fp_bits", 3147)),
@@ -180,7 +180,7 @@ def _params_to_vector(
         .strip()
         .lower()
     )
-    if fp_select_method not in {"rf", "f_regression"}:
+    if fp_select_method not in {"rf", "f_regression", "et_sqrt"}:
         fp_select_method = "rf"
     return [
         int(params["fp_bits"]),

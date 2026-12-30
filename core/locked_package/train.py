@@ -89,6 +89,10 @@ def main() -> None:
     os.environ["DECAT_DATA_PATH_OVERRIDE"] = str(data_path)
     os.environ["DECAT_SPLIT_PATH_OVERRIDE"] = str(split_path)
     os.environ.setdefault("DECAT_PARAMS_JSON", json.dumps(config["params"]))
+    if config.get("runtime_env"):
+        os.environ.setdefault(
+            "DECAT_RUNTIME_ENV_JSON", json.dumps(config["runtime_env"])
+        )
     os.environ.setdefault("PYTHONUNBUFFERED", "1")
     os.environ["DECAT_OUTPUT_ROOT_OVERRIDE"] = str(output_root)
 

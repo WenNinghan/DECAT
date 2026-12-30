@@ -30,14 +30,14 @@
     "source_files": {
       "configs/runtime.json": "db398b2c08b268b8fbe5403106b6fff10805dbb1bc821e9da6b49c626861eb31",
       "configs/preprocessing.json": "9e9f83d3b1e022eb424d1529a289e7d0e38e706616ed0e7b8cda3f8ebd968f29",
-      "train.py": "33dc1474ad269e2453cd17a41e9e157e641b4050ad70eba224cdb10f1b217680",
+      "train.py": "83c1fb5f972f3a79fb1972999ed823aa657488b268a1d86fef77a78933da2dbb",
       "src/decat/__init__.py": "f3cbe959122ceafb6fd241f0496c2cf8fd27c4a5de7503e5e76f76140e00bbc7",
       "src/decat/applicability.py": "6e6e0da0e7b9d7150ed92bdfdea291e20020bce2decff19440b9a0e7bc7a4e9e",
       "src/decat/chemistry.py": "58e938404b0648cce969757e0bac26c4d98b3ee2c3b0526ad9e8e7b4a468fdf7",
-      "src/decat/config.py": "c15bdd3accf1c24db0ed1fbfb9554d0e7fe7fac1aba3f11bf5c978009e4a4d51",
+      "src/decat/config.py": "898ee8417ca2e03ce2e9718dc69483c7aaf0b4c1f1d9ecc31e46f0372f6388f9",
       "src/decat/data/__init__.py": "e2c1d705742cd34e837baa8ee0d06fd66041a19772785708ac7491172fdf70a6",
-      "src/decat/data/dataset.py": "d59c1955ab83ae69ef2d80f2b54a61139bf0027750b579189336fd2c969feb46",
-      "src/decat/data/features.py": "b5f2980f55cd0ee50be6919f1d97db278d18fbc75494c8ded920af37ab75482c",
+      "src/decat/data/dataset.py": "bf7901f56575944f44706e48752672b7628d09911f2802fbf1ce968d1559b17d",
+      "src/decat/data/features.py": "e85e1a8a263a6d556a3177165d0f1dd41ca6c748364ed564941c014000fbacab",
       "src/decat/data/inputs.py": "99d8791d733e3598820707bb066b9b72db30c58bd57aa008dbd4dd92d80135a4",
       "src/decat/data/splitting.py": "8e08e8f06c507306715d3e9752066f5c0b7bdd725ba3ef83de5fb7cc2e0a7e96",
       "src/decat/evaluation.py": "9a0e96945623f845f308f2c93642b131e2666cc29488864df9239a8a816f5aac",
@@ -65,9 +65,9 @@
       "src/decat/training/engine.py": "7e2425266f2cc7f67867979f87fb1d30d67ca9e12b0f78c010c87cd62bc7c83a",
       "src/decat/training/ensemble.py": "e73e0e2be6ee2fe57f33bb480b534d2b453c4c37476ba23351ebe5e94a1b8300",
       "src/decat/training/losses.py": "3126e7e3f623a8ea496f8f706eee5173eab63b04f504ea8ec07cecec36ff50b9",
-      "src/decat/training/protocol.py": "641ccecd1c299a39db2951f37cb25a0691c86e1c9fb0dba4595d8b449483daa3",
+      "src/decat/training/protocol.py": "ad3c1c6e9159c5c7c1000597edbc5409956d827f62bfc98954e379b78ddb23ed",
       "src/decat/training/sampling.py": "242c9d9451bc96fd4359aba1e2855196eef66a574a0ae57a90d63cab972e5f30",
-      "src/decat/training/steps.py": "9b673bfb4b59b353979db1514d3f9acda55332dcf83fa24bbe3f837cb33b0aee",
+      "src/decat/training/steps.py": "f7f615206f7d6cd62e5366055c7bc47863e7a23ad8847b14466cbcf5d1d174e4",
       "src/decat/training/workflow.py": "f62ff8f7c03946287e19c94430b8459ef7897c988a6fe15fd4290438f528cbac"
     }
   },
@@ -81,6 +81,7 @@
     "n_layers": 2,
     "n_heads": 8,
     "model_mode": "dual",
+    "fp_select": "et_sqrt",
     "enable_chem_attn_bias": true,
     "norm_first": false,
     "attn_pooling": "attn",
@@ -125,6 +126,8 @@
     "DECAT_RUNTIME_ENABLE_LEARNED_BIT_ATTN_BIAS": "1",
     "DECAT_RUNTIME_USE_RESIDUAL_BLEND": "1",
     "DECAT_RUNTIME_ENABLE_FUSION": "1",
-    "DECAT_CATEGORY_A_FAMILY_OVERRIDE": "other"
+    "DECAT_CATEGORY_A_FAMILY_OVERRIDE": "other",
+    "DECAT_RUNTIME_FP_SPEC": "maccs_167+morgan_c_r2_2048+fcfp4_c_1024+rdk5_1024",
+    "DECAT_RUNTIME_FP_VAL_SCALE": "raw"
   }
 }

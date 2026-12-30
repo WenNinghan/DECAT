@@ -31,6 +31,9 @@ PARAMS = {
     "fp_select": "rf",
     "enable_chem_attn_bias": True,
     "norm_first": False,
+    "activation": "gelu",
+    "attn_pooling": "attn",
+    "fp_bit_dropout": 0.0,
     "topk_checkpoint_ensemble": 3,
     "use_checkpoint_ensemble": True,
     "lambda_inv": 0.18,
@@ -683,9 +686,24 @@ def main() -> None:
             "DECAT_RUNTIME_BALANCED_SAMPLER_FALLBACK": os.environ.get(
                 "DECAT_BALANCED_SAMPLER", "0"
             ),
+            "DECAT_RUNTIME_ACTIVATION": str(params.get("activation", "gelu")),
+            "DECAT_RUNTIME_ATTN_POOLING": str(params.get("attn_pooling", "attn")),
+            "DECAT_RUNTIME_FP_BIT_DROPOUT": str(params.get("fp_bit_dropout", 0.0)),
         }
     )
     environment.update(PROFILE_ENV.get(profile_name, {}))
+    runtime_env_text = os.environ.get("DECAT_RUNTIME_ENV_JSON", "").strip()
+    if runtime_env_text:
+        try:
+            runtime_env_override = json.loads(runtime_env_text)
+        except json.JSONDecodeError as exc:
+            raise ValueError("DECAT_RUNTIME_ENV_JSON must be a JSON object.") from exc
+        if not isinstance(runtime_env_override, dict):
+            raise ValueError("DECAT_RUNTIME_ENV_JSON must decode to a JSON object.")
+        for key, value in runtime_env_override.items():
+            key_str = str(key).strip()
+            if key_str.startswith("DECAT_RUNTIME_") and value is not None:
+                environment[key_str] = str(value)
     os.environ.update(environment)
     from .. import chemistry
     from ..runtime import context

@@ -178,6 +178,15 @@ def prepare_trial(
     cfg.n_layers = int(parameters.n_layers)
     cfg.n_heads = int(parameters.n_heads)
     cfg.norm_first = bool(parameters.norm_first)
+    cfg.activation = str(
+        _config._env_value("DECAT_RUNTIME_ACTIVATION", None, cfg.activation)
+    )
+    cfg.attn_pooling = str(
+        _config._env_value("DECAT_RUNTIME_ATTN_POOLING", None, cfg.attn_pooling)
+    )
+    cfg.fp_bit_dropout = float(
+        _config._env_value("DECAT_RUNTIME_FP_BIT_DROPOUT", None, cfg.fp_bit_dropout)
+    )
     cfg.max_epochs = int(
         _config._env_value(
             "DECAT_RUNTIME_MAX_EPOCHS", "DECAT_RUNTIME_MAX_EPOCHS_FALLBACK", "120"
@@ -196,7 +205,7 @@ def prepare_trial(
     parameters.topk_ckpt_ensemble = max(1, min(5, parameters.topk_ckpt_ensemble))
     parameters.use_ckpt_ensemble = bool(parameters.use_ckpt_ensemble)
     parameters.fp_select_method = str(parameters.fp_select_method).strip().lower()
-    if parameters.fp_select_method not in {"rf", "f_regression"}:
+    if parameters.fp_select_method not in {"rf", "f_regression", "et_sqrt"}:
         parameters.fp_select_method = "rf"
     os.environ["DECAT_RUNTIME_FP_SELECT"] = str(parameters.fp_select_method)
     os.environ["DECAT_RUNTIME_ENABLE_CHEM_ATTN_BIAS"] = (
