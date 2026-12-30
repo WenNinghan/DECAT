@@ -1,6 +1,6 @@
 {
   "source_csv": "data/DECAT_Dataset_1636.csv",
-  "source_sha256": "556fa0225923a7db3886250eeeb01893b342c7a27fff1d11572f75056de8dd52",
+  "source_sha256": "6a2afa581b5bc62fc96869e6c4552b1230ec0463b830584b3d7e1a6bb33b9c14",
   "n_samples": 1636,
   "split_protocol": "Pre-registered non-uniform seen-molecule condition interpolation split (exact Section 3.1.1 replication on audited 1,636 dataset). Atomic groups are mol_group_id + exact IEEE-754 pH + category27_label and never cross sets; (canonical_smiles, exact pH) also never cross sets. Validation/test molecules are preferentially represented by another condition in training; minimal singleton exceptions are allowed only to cover categories with >= 10 rows.",
   "group_identifier": "mol_group_id + exact IEEE-754 pH + category27_label",

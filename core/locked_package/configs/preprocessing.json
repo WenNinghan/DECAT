@@ -5767,7 +5767,7 @@
     },
     {
       "compound": "2-methylthiazole-4-carboxamide",
-      "cas": "20949-84-2",
+      "cas": "100959-91-9",
       "smiles": "Cc1nc(C(N)=O)cs1",
       "category27_label": "P: Amide"
     },
@@ -7974,7 +7974,7 @@
       "category27_label": "O: Nitro"
     },
     {
-      "compound": "diethyl vinyl phosphonate",
+      "compound": "Diethyl vinyl phosphate",
       "cas": "",
       "smiles": "C=COP(=O)(OCC)OCC",
       "category27_label": "S: Phosphorus"

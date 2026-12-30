@@ -983,7 +983,7 @@
 982,propoxur,114-26-1,CNC(=O)Oc1ccccc1OC(C)C,P: Amide,5.36,7.0,0,,second-order (aqueous O3),10.1016/j.scitotenv.2020.136816,train,MG_0567
 983,Gabapentin-lactam,,O=C1CC2(CCCCC2)CN1,P: Amide,0.1789769472931694,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0568
 984,Cyanopeptolin C,,CCCCCC(=O)N[C@@H](CC(=O)O)C(=O)N[C@@H]1C(=O)N[C@@H](CCCCNC)C(=O)N[C@H]2CC[C@@H](O)N(C2=O)[C@@H](CC(C)C)C(=O)N(C)[C@@H](Cc2ccccc2)C(=O)N[C@@H](C(C)C)C(=O)O[C@@H]1C,H: Carboxyl,2.0,7.0,0,24,apparent,Rouge et al. 2024 ES&T 58:15100-15111 SI Table S16 p.S36 | 10.1021/acs.est.4c02242,train,MG_0569
-985,2-methylthiazole-4-carboxamide,20949-84-2,Cc1nc(C(N)=O)cs1,P: Amide,2.176091259055681,7.0,0,23,apparent,10.1021/acs.est.5c01323,train,MG_0570
+985,2-methylthiazole-4-carboxamide,100959-91-9,Cc1nc(C(N)=O)cs1,P: Amide,2.176091259055681,7.0,0,23,apparent,10.1021/acs.est.5c01323,train,MG_0570
 986,PEMA,,CCC(C(N)=O)(C(N)=O)c1ccccc1,P: Amide,-0.1426675035687314,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0571
 987,Isatin,91-56-5,O=C1Nc2ccccc2C1=O,P: Amide,1.322219295,7.0,1,,second-order (aqueous O3),10.1016/0043-1354(83)90098-2,train,MG_0572
 988,4-acetamido-2-chloro-6-isopropylamino- s-triazine,83364-15-2,CC(=O)Nc1nc(Cl)nc(NC(C)C)n1,P: Amide,-0.8538719643217619,2.0,0,20,second-order (aqueous O3),10.1021/es990724e,train,MG_0573
@@ -1592,7 +1592,7 @@
 1591,"2,3,3’,5,6-pentachlorobiphenyl",,Clc1cccc(-c2c(Cl)c(Cl)cc(Cl)c2Cl)c1,J: Halogenated,-1.30103,7.0,1,,species-specific,WR2026_127073_S1_kabs | 10.1016/j.watres.2026.127073,train,MG_0904
 1592,bis(2-Hydroxyethyl) disulfide,,OCCSSCCO,"K: Sulfide, disulfide",5.230449,7.0,1,,species-specific,Lee2015_EST_5b00902 | 10.1021/acs.est.5b00902,train,MG_0905
 1593,tetranitromethane,,O=[N+]([O-])C([N+](=O)[O-])([N+](=O)[O-])[N+](=O)[O-],O: Nitro,1.0,7.0,1,,species-specific,WR2026_127073_S1_kabs | 10.1016/j.watres.2026.127073,train,MG_0906
-1594,diethyl vinyl phosphonate,,C=COP(=O)(OCC)OCC,S: Phosphorus,3.518514,7.0,1,,non-dissociating,Wang2025_SI_S5S6 | 10.1039/b211395n,train,MG_0907
+1594,Diethyl vinyl phosphate,,C=COP(=O)(OCC)OCC,S: Phosphorus,3.518514,7.0,1,,non-dissociating,Wang2025_SI_S5S6 | 10.1039/b211395n,train,MG_0907
 1595,2-Methylnaphthalene,,Cc1ccc2ccccc2c1,V: Residual aromatic and phenolic compounds,3.0,7.0,1,,species-specific,Lee2015_EST_5b00902 | 10.1021/acs.est.5b00902,train,MG_0908
 1596,Cytidine,,Nc1ccn(C2OC(CO)C(O)C2O)c(=O)n1,C: Diol,3.544068,7.0,1,,species-specific,Lee2015_EST_5b00902 | 10.1021/acs.est.5b00902,train,MG_0909
 1597,3-Nitroaniline,,Nc1cccc([N+](=O)[O-])c1,O: Nitro,6.376577,7.0,1,,species-specific,Lee2015_EST_5b00902 | 10.1021/acs.est.5b00902,train,MG_0910
