@@ -2179,7 +2179,7 @@
     },
     {
       "compound": "NHCl2",
-      "cas": "3400/9/7",
+      "cas": "3400-09-7",
       "smiles": "ClNCl",
       "category27_label": "A: Other aqueous environmental species"
     },
@@ -3127,7 +3127,7 @@
     },
     {
       "compound": "trans-2-methyl-2-butenal",
-      "cas": "6038/9/1",
+      "cas": "6038-09-1",
       "smiles": "C/C=C(\\C)C=O",
       "category27_label": "F: Aldehyde"
     },
@@ -3637,7 +3637,7 @@
     },
     {
       "compound": "Thr",
-      "cas": "7004/4/8",
+      "cas": "7004-04-8",
       "smiles": "C[C@@H](O)[C@H](N)C(=O)O",
       "category27_label": "H: Carboxyl"
     },
@@ -3709,7 +3709,7 @@
     },
     {
       "compound": "Veratric acid",
-      "cas": "1993/7/2",
+      "cas": "93-07-2",
       "smiles": "COc1ccc(C(=O)O)cc1OC",
       "category27_label": "H: Carboxyl"
     },
@@ -3925,13 +3925,13 @@
     },
     {
       "compound": "AcHis",
-      "cas": "2497/2/1",
+      "cas": "2497-02-1",
       "smiles": "CC(=O)N[C@@H](Cc1c[nH]cn1)C(=O)O",
       "category27_label": "H: Carboxyl"
     },
     {
       "compound": "Lys",
-      "cas": "6899/6/5",
+      "cas": "56-87-1",
       "smiles": "NCCCC[C@H](N)C(=O)O",
       "category27_label": "H: Carboxyl"
     },
@@ -3955,7 +3955,7 @@
     },
     {
       "compound": "Val",
-      "cas": "7004/3/7",
+      "cas": "7004-03-7",
       "smiles": "CC(C)[C@H](N)C(=O)O",
       "category27_label": "H: Carboxyl"
     },
@@ -4039,7 +4039,7 @@
     },
     {
       "compound": "(E)-Hex-2-enoate",
-      "cas": "1577-22-2",
+      "cas": "13419-69-7",
       "smiles": "CCC/C=C/C(=O)[O-]",
       "category27_label": "H: Carboxyl"
     },
@@ -4183,7 +4183,7 @@
     },
     {
       "compound": "acetic acid",
-      "cas": "2845/3/6",
+      "cas": "64-19-7",
       "smiles": "CC(=O)O",
       "category27_label": "H: Carboxyl"
     },
@@ -4393,7 +4393,7 @@
     },
     {
       "compound": "CH3CH2CO2-",
-      "cas": "1972/3/7",
+      "cas": "72-03-7",
       "smiles": "CCC(=O)[O-]",
       "category27_label": "H: Carboxyl"
     },
@@ -4417,7 +4417,7 @@
     },
     {
       "compound": "p-chlorobenzoic acid",
-      "cas": "1974/11/3",
+      "cas": "74-11-3",
       "smiles": "O=C(O)c1ccc(Cl)cc1",
       "category27_label": "H: Carboxyl"
     },
@@ -4489,7 +4489,7 @@
     },
     {
       "compound": "Gln",
-      "cas": "6899/4/3",
+      "cas": "6899-04-3",
       "smiles": "NC(=O)CC[C@H](N)C(=O)O",
       "category27_label": "H: Carboxyl"
     },
@@ -4519,7 +4519,7 @@
     },
     {
       "compound": "Asp",
-      "cas": "6899/3/2",
+      "cas": "6899-03-2",
       "smiles": "N[C@@H](CC(=O)O)C(=O)O",
       "category27_label": "I: Dicarboxylic"
     },
@@ -4669,7 +4669,7 @@
     },
     {
       "compound": "Glutamic acid",
-      "cas": "6899/5/4",
+      "cas": "6899-05-4",
       "smiles": "N[C@@H](CCC(=O)O)C(=O)O",
       "category27_label": "I: Dicarboxylic"
     },
@@ -4807,7 +4807,7 @@
     },
     {
       "compound": "2,4,6-Trichlorophenol",
-      "cas": "1988/6/2",
+      "cas": "88-06-2",
       "smiles": "Oc1c(Cl)cc(Cl)cc1Cl",
       "category27_label": "J: Halogenated"
     },
@@ -4945,13 +4945,13 @@
     },
     {
       "compound": "ClCHCCl2",
-      "cas": "1979/1/6",
+      "cas": "79-01-6",
       "smiles": "ClC=C(Cl)Cl",
       "category27_label": "J: Halogenated"
     },
     {
       "compound": "trichloroethene",
-      "cas": "1979/1/6",
+      "cas": "79-01-6",
       "smiles": "ClC=C(Cl)Cl",
       "category27_label": "J: Halogenated"
     },
@@ -5299,7 +5299,7 @@
     },
     {
       "compound": "naphthalene-1,5-disulfonic acid",
-      "cas": "1981/4/9",
+      "cas": "81-04-9",
       "smiles": "O=S(=O)(O)c1cccc2c(S(=O)(=O)O)cccc12",
       "category27_label": "L: Oxidized sulfur compounds"
     },
@@ -5335,7 +5335,7 @@
     },
     {
       "compound": "C2H5SH",
-      "cas": "1975/8/1",
+      "cas": "75-08-1",
       "smiles": "CCS",
       "category27_label": "M: Thiol"
     },
@@ -5731,7 +5731,7 @@
     },
     {
       "compound": "H2CCHCONH2",
-      "cas": "1979/6/1",
+      "cas": "79-06-1",
       "smiles": "C=CC(N)=O",
       "category27_label": "P: Amide"
     },
@@ -5863,7 +5863,7 @@
     },
     {
       "compound": "N,N-diethyl-m-toluamide",
-      "cas": "2728/5/4",
+      "cas": "134-62-3",
       "smiles": "CCN(CC)C(=O)c1cccc(C)c1",
       "category27_label": "P: Amide"
     },
@@ -5947,7 +5947,7 @@
     },
     {
       "compound": "Thiazole-4-carboxamide",
-      "cas": "3575/9/5",
+      "cas": "3575-09-5",
       "smiles": "NC(=O)c1cscn1",
       "category27_label": "P: Amide"
     },
@@ -6169,7 +6169,7 @@
     },
     {
       "compound": "cyclohexanemethylamine",
-      "cas": "3218/2/8",
+      "cas": "3218-02-8",
       "smiles": "NCC1CCCCC1",
       "category27_label": "Q: Amine"
     },
@@ -6997,7 +6997,7 @@
     },
     {
       "compound": "Bisphenol A",
-      "cas": "1980/5/7",
+      "cas": "80-05-7",
       "smiles": "CC(C)(c1ccc(O)cc1)c1ccc(O)cc1",
       "category27_label": "V: Residual aromatic and phenolic compounds"
     },
@@ -7243,7 +7243,7 @@
     },
     {
       "compound": "Phenanthrene",
-      "cas": "1985/1/8",
+      "cas": "85-01-8",
       "smiles": "c1ccc2c(c1)ccc1ccccc12",
       "category27_label": "V: Residual aromatic and phenolic compounds"
     },
@@ -7711,7 +7711,7 @@
     },
     {
       "compound": "p-cresol",
-      "cas": "14609-74-6",
+      "cas": "106-44-5",
       "smiles": "Cc1ccc(O)cc1",
       "category27_label": "V: Residual aromatic and phenolic compounds"
     },

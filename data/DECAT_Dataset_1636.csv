@@ -28,7 +28,7 @@
 27,N3-,14343-69-2,[N-]=[N+]=[N-],A: Other aqueous environmental species,6.602059991,7.0,1,,species-specific,NIST,train,MG_0010
 28,BrO-,14380-62-2,[O-]Br,A: Other aqueous environmental species,2.51851394,7.0,1,,second-order (aqueous O3),NIST,train,MG_0011
 29,BrO-,14380-62-2,[O-]Br,A: Other aqueous environmental species,2.716003344,8.2,0,,second-order (aqueous O3),NIST,val,MG_0011
-30,NHCl2,3400/9/7,ClNCl,A: Other aqueous environmental species,0.113943352,2.6,0,,second-order (aqueous O3),NIST,train,MG_0012
+30,NHCl2,3400-09-7,ClNCl,A: Other aqueous environmental species,0.113943352,2.6,0,,second-order (aqueous O3),NIST,train,MG_0012
 31,"S(IV), HSO3- major species",15181-46-1,O=S([O-])O,A: Other aqueous environmental species,5.041392685,2.0,0,,apparent,NIST,val,MG_0013
 32,"S(IV), HSO3- major species",15181-46-1,O=S([O-])O,A: Other aqueous environmental species,5.579783597,3.0,0,,apparent,NIST,test,MG_0013
 33,"S(IV), HSO3- major species",15181-46-1,O=S([O-])O,A: Other aqueous environmental species,6.113943352,4.0,0,,apparent,NIST,test,MG_0013
@@ -98,8 +98,8 @@
 97,sorbic alcohol,111-28-4,C/C=C/C=C/CO,B: Alcohol,5.892094602690481,2.3,0,25,measured at reported pH,10.1021/acs.est.4c07119,train,MG_0047
 98,N-Desmethylvenlafaxine,,CNCC(c1ccc(OC)cc1)C1(O)CCCCC1,B: Alcohol,2.997095009356593,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0048
 99,3-buten-2-ol,,C=CC(C)O,B: Alcohol,4.99563519459755,2.3,0,20,measured at reported pH,10.1021/acs.est.4c07119,train,MG_0049
-100,buten-3-ol,598-32-3​,C=CC(C)O,B: Alcohol,4.897627091,7.0,0,,second-order (aqueous O3),10.1021/es803588k,val,MG_0049
-101,buten-3-ol,598-32-3​,C=CC(C)O,B: Alcohol,4.897627091,8.0,0,,second-order (aqueous O3),10.1021/es803588k,train,MG_0049
+100,buten-3-ol,598-32-3,C=CC(C)O,B: Alcohol,4.897627091,7.0,0,,second-order (aqueous O3),10.1021/es803588k,val,MG_0049
+101,buten-3-ol,598-32-3,C=CC(C)O,B: Alcohol,4.897627091,8.0,0,,second-order (aqueous O3),10.1021/es803588k,train,MG_0049
 102,"N,O-Didesmethylvenlafaxine",,CNCC(c1ccc(O)cc1)C1(O)CCCCC1,B: Alcohol,6.298125005020574,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0050
 103,Dihydrobupropion,,C[C@H](NC(C)(C)C)[C@H](O)c1cccc(Cl)c1,B: Alcohol,2.210853365314893,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0051
 104,Veratric alcohol,,COc1ccc(CO)cc1OC,B: Alcohol,4.5910646070265,1.5,0,24.85,apparent,10.1007/s11172-008-0043-6,train,MG_0052
@@ -188,8 +188,8 @@
 187,Triethylene glycol,,OCCOCCOCCO,C: Diol,-0.27,7.0,1,,second-order (aqueous O3),10.1016/j.jece.2024.112473,train,MG_0095
 188,Veratrol,,COc1ccccc1OC,D: Ether,4.204119982655925,1.5,0,24.85,apparent,10.1007/s11172-008-0043-6,train,MG_0096
 189,3-methoxyphenol,150-19-6,COc1cccc(O)c1,D: Ether,6.344392273685111,7.0,0,30,measured at reported pH,10.1021/acs.iecr.9b00337,train,MG_0097
-190,p-Methoxyaniline,104-94-9​,COc1ccc(N)cc1,D: Ether,6.041392685,7.0,1,,second-order (aqueous O3),10.1016/j.watres.2012.06.006,train,MG_0098
-191,methyl-t-butylether,​1634-04-4​,COC(C)(C)C,D: Ether,1.43,7.2,0,,second-order (aqueous O3),10.1016/j.watres.2012.06.006,train,MG_0099
+190,p-Methoxyaniline,104-94-9,COc1ccc(N)cc1,D: Ether,6.041392685,7.0,1,,second-order (aqueous O3),10.1016/j.watres.2012.06.006,train,MG_0098
+191,methyl-t-butylether,1634-04-4,COC(C)(C)C,D: Ether,1.43,7.2,0,,second-order (aqueous O3),10.1016/j.watres.2012.06.006,train,MG_0099
 192,Ethoxyquin,,CCOc1ccc2c(c1)C(C)=CC(C)(C)N2,D: Ether,5.257678574869185,7.0,0,22,apparent,10.1016/j.envint.2025.109709,train,MG_0100
 193,4-Chloroguaiacol,,COc1cc(Cl)ccc1O,D: Ether,4.592831592732042,2.0,0,20,apparent,10.1016/s0304-3894(00)00269-7,test,MG_0101
 194,4-Chloroguaiacol,,COc1cc(Cl)ccc1O,D: Ether,4.635714906883866,2.5,0,20,apparent,10.1016/s0304-3894(00)00269-7,train,MG_0101
@@ -216,7 +216,7 @@
 215,Diethyl ether,60-29-7,CCOCC,D: Ether,0.041392685158225,2.0,0,20,non-dissociating,10.1016/0043-1354(83)90098-2,train,MG_0117
 216,Diethyl ether,,CCOCC,D: Ether,-0.05,7.0,1,,second-order (aqueous O3),10.1016/j.jece.2024.112473,train,MG_0117
 217,Dioxane,123-91-1,C1COCCO1,D: Ether,-0.494850021680094,2.0,0,20,non-dissociating,10.1016/0043-1354(83)90098-2,train,MG_0118
-218,2-OCH3 aniline,90-04-0​,COc1ccccc1N,D: Ether,7.236033147117636,6.5,0,,competition-kinetics apparent,10.1021/jf010123i,train,MG_0119
+218,2-OCH3 aniline,90-04-0,COc1ccccc1N,D: Ether,7.236033147117636,6.5,0,,competition-kinetics apparent,10.1021/jf010123i,train,MG_0119
 219,"2,4,6-Trichloroanisole",87-40-1,COc1c(Cl)cc(Cl)cc1Cl,D: Ether,-1.244125144327508,2.0,0,,measured at reported pH,10.1021/es061687b,train,MG_0120
 220,Tetrahydrofuran,109-99-9,C1CCOC1,D: Ether,0.785329835010767,2.2,0,,non-dissociating,10.1021/ja00335a038,train,MG_0121
 221,Tetrahydrofuran,109-99-9,C1CCOC1,D: Ether,0.8325089127062363,2.7,0,,non-dissociating,10.1021/ja00335a038,train,MG_0121
@@ -260,7 +260,7 @@
 259,3'-Chloropropiophenone,,CCC(=O)c1cccc(Cl)c1,E: Ketone,2.47,7.0,1,,second-order (aqueous O3),10.1016/j.jece.2024.112473,train,MG_0146
 260,b-ionone,79-77-6,CC(=O)/C=C/C1=C(C)CCCC1(C)C,E: Ketone,5.204119983,7.0,1,,second-order (aqueous O3),10.1016/j.watres.2012.06.006,train,MG_0147
 261,progesterone,57-83-0,CC(=O)[C@H]1CC[C@H]2[C@@H]3CCC4=CC(=O)CC[C@]4(C)[C@H]3CC[C@]12C,E: Ketone,2.75,7.0,0,,second-order (aqueous O3),10.1016/j.scitotenv.2020.136816,train,MG_0148
-262,progesterone,​57-83-0,CC(=O)[C@H]1CC[C@H]2[C@@H]3CCC4=CC(=O)CC[C@]4(C)[C@H]3CC[C@]12C,E: Ketone,2.77887447200274,8.1,0,,measured at reported pH,10.1016/j.watres.2009.07.031,train,MG_0148
+262,progesterone,57-83-0,CC(=O)[C@H]1CC[C@H]2[C@@H]3CCC4=CC(=O)CC[C@]4(C)[C@H]3CC[C@]12C,E: Ketone,2.77887447200274,8.1,0,,measured at reported pH,10.1016/j.watres.2009.07.031,train,MG_0148
 263,Eriodictyol,,O=C1C[C@@H](c2ccc(O)c(O)c2)Oc2cc(O)cc(O)c21,E: Ketone,7.255272505103306,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0149
 264,4-Chlorobenzophenone,,O=C(c1ccccc1)c1ccc(Cl)cc1,E: Ketone,-0.3979400086720376,7.0,0,20,apparent,10.1016/j.watres.2016.02.020,train,MG_0150
 265,Spectinomycin,,CN[C@@H]1[C@H](O)[C@H](NC)[C@H]2O[C@@]3(O)C(=O)C[C@@H](C)O[C@H]3O[C@@H]2[C@H]1O,E: Ketone,1.0,2.01,0,25,apparent,10.1080/01919510490885334,train,MG_0151
@@ -283,7 +283,7 @@
 282,levonorgestrel,797-63-7,C#C[C@]1(O)CC[C@H]2[C@@H]3CCC4=CC(=O)CC[C@@H]4[C@H]3CC[C@@]21CC,E: Ketone,3.154423973114647,8.1,0,,measured at reported pH,10.1016/j.watres.2009.07.031,train,MG_0156
 283,Prednisone,,C[C@]12C=CC(=O)C=C1CC[C@@H]1[C@@H]2C(=O)C[C@@]2(C)[C@H]1CC[C@]2(O)C(=O)CO,E: Ketone,2.510991585548689,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0157
 284,2-Butanone,78-93-3,CCC(C)=O,E: Ketone,-1.154901959985743,2.0,0,20,non-dissociating,10.1016/0043-1354(83)90098-2,train,MG_0158
-285,trans-2-methyl-2-butenal,6038/9/1,C/C=C(\C)C=O,F: Aldehyde,4.623249290397901,2.3,0,20,measured at reported pH,10.1021/acs.est.4c07119,train,MG_0159
+285,trans-2-methyl-2-butenal,6038-09-1,C/C=C(\C)C=O,F: Aldehyde,4.623249290397901,2.3,0,20,measured at reported pH,10.1021/acs.est.4c07119,train,MG_0159
 286,Isobutyraldehyde,,CC(C)C=O,F: Aldehyde,0.6232492903979004,2.0,0,,second-order (aqueous O3),10.1021/es010044n,train,MG_0160
 287,Melibious,,O=C[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO[C@H]1O[C@H](CO)[C@H](O)[C@H](O)[C@H]1O,F: Aldehyde,0.43,7.0,1,,second-order (aqueous O3),10.1016/j.jece.2024.112473,train,MG_0161
 288,sorbic aldehyde,142-83-6,C/C=C/C=C/C=O,F: Aldehyde,5.255272505103306,2.3,0,20,measured at reported pH,10.1021/acs.est.4c07119,train,MG_0162
@@ -360,10 +360,10 @@
 359,Methyl salicylate,119-36-8,COC(=O)c1ccccc1O,G: Ester,6.919078092376074,9.0,0,20,apparent,10.1002/jctb.4441,train,MG_0208
 360,Pentylacetate,,CCCCCOC(C)=O,G: Ester,0.4313637641589873,2.0,0,20,second-order (aqueous O3),10.4067/S0718-28132013000100004,train,MG_0209
 361,Desosaminylazithromycin,,CC[C@H]1OC(=O)[C@H](C)[C@@H](O)[C@H](C)[C@@H](O[C@@H]2O[C@H](C)C[C@H](N(C)C)[C@H]2O)[C@](C)(O)C[C@@H](C)CN(C)[C@H](C)[C@@H](O)[C@]1(C)O,G: Ester,5.378397900948138,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0210
-362,propylparaben,94-13-3​,CCCOC(=O)c1ccc(O)cc1,G: Ester,2.591064607026499,2.0,0,,apparent,10.1016/j.chemosphere.2010.09.004,train,MG_0211
+362,propylparaben,94-13-3,CCCOC(=O)c1ccc(O)cc1,G: Ester,2.591064607026499,2.0,0,,apparent,10.1016/j.chemosphere.2010.09.004,train,MG_0211
 363,propylparaben,94-13-3,CCCOC(=O)c1ccc(O)cc1,G: Ester,5.612783856719736,6.0,0,,apparent,10.1016/j.chemosphere.2010.09.004,val,MG_0211
 364,propylparaben,94-13-3,CCCOC(=O)c1ccc(O)cc1,G: Ester,6.4,7.0,0,,second-order (aqueous O3),10.1016/j.scitotenv.2020.136816,train,MG_0211
-365,propylparaben,94-13-3​,CCCOC(=O)c1ccc(O)cc1,G: Ester,9.096910013008056,12.0,0,,apparent,10.1016/j.chemosphere.2010.09.004,train,MG_0211
+365,propylparaben,94-13-3,CCCOC(=O)c1ccc(O)cc1,G: Ester,9.096910013008056,12.0,0,,apparent,10.1016/j.chemosphere.2010.09.004,train,MG_0211
 366,butylparaben,94-26-8,CCCCOC(=O)c1ccc(O)cc1,G: Ester,2.6232492903979,2.0,0,,apparent,10.1016/j.chemosphere.2010.09.004,train,MG_0212
 367,butylparaben,94-26-8,CCCCOC(=O)c1ccc(O)cc1,G: Ester,5.643452676486188,6.0,0,,apparent,10.1016/j.chemosphere.2010.09.004,train,MG_0212
 368,butylparaben,94-26-8,CCCCOC(=O)c1ccc(O)cc1,G: Ester,6.46,7.0,0,,second-order (aqueous O3),10.1016/j.scitotenv.2020.136816,test,MG_0212
@@ -395,10 +395,10 @@
 394,Valsantan,137862-53-4,CCCCC(=O)N(Cc1ccc(-c2ccccc2-c2nnn[nH]2)cc1)[C@H](C(=O)O)C(C)C,H: Carboxyl,1.579783597,7.0,1,,second-order (aqueous O3),10.1016/j.watres.2012.06.006,train,MG_0236
 395,D-Galacturonic acid,685-73-4,O=C(O)[C@H]1OC(O)[C@H](O)[C@@H](O)[C@H]1O,H: Carboxyl,0.301029996,4.0,0,,second-order (aqueous O3),NIST,train,MG_0237
 396,Glycolic Acid,,O=C(O)CO,H: Carboxyl,-2.0,7.0,1,,second-order (aqueous O3),10.1016/j.jece.2024.112473,train,MG_0238
-397,iosleucine,73-32-5​,CCC(C)[C@H](N)C(=O)O,H: Carboxyl,4.748188027,7.0,1,,species-specific,10.1016/j.watres.2012.06.006,train,MG_0239
+397,iosleucine,73-32-5,CCC(C)[C@H](N)C(=O)O,H: Carboxyl,4.748188027,7.0,1,,species-specific,10.1016/j.watres.2012.06.006,train,MG_0239
 398,p-Aminobenzoic acid,150-13-0,Nc1ccc(C(=O)O)cc1,H: Carboxyl,5.929418926,7.0,1,,second-order (aqueous O3),10.1016/j.watres.2012.06.006,train,MG_0240
 399,ampicillin,,CC1(C)S[C@@H]2[C@H](NC(=O)[C@H](N)c3ccccc3)C(=O)N2[C@H]1C(=O)O,H: Carboxyl,3.653212513775344,6.0,0,23,apparent,10.1016/j.watres.2025.124649,train,MG_0241
-400,Thr,7004/4/8,C[C@@H](O)[C@H](N)C(=O)O,H: Carboxyl,2.414973348,7.0,0,,second-order (aqueous O3),NIST,train,MG_0242
+400,Thr,7004-04-8,C[C@@H](O)[C@H](N)C(=O)O,H: Carboxyl,2.414973348,7.0,0,,second-order (aqueous O3),NIST,train,MG_0242
 401,Pregabalin,,CC(C)C[C@H](CN)CC(=O)O,H: Carboxyl,1.191730393362856,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0243
 402,HCO2-,71-47-6,O=C[O-],H: Carboxyl,2.0,7.0,1,,species-specific,NIST,train,MG_0244
 403,Formic acid,64-18-6,O=CO,H: Carboxyl,0.698970004,2.0,0,,species-specific,10.1016/0043-1354(83)90099-4,train,MG_0244
@@ -412,7 +412,7 @@
 411,naproxen,22204-53-1,COc1ccc2cc([C@H](C)C(=O)O)ccc2c1,H: Carboxyl,5.477121255,9.0,0,,second-order (aqueous O3),10.1016/j.watres.2012.06.006,val,MG_0249
 412,Phe,3617-44-5,N[C@@H](Cc1ccccc1)C(=O)O,H: Carboxyl,3.113943352,7.0,0,,second-order (aqueous O3),NIST,train,MG_0250
 413,ortho-Hydroxyatorvastatin,,CC(C)c1c(C(=O)Nc2ccccc2O)c(-c2ccccc2)c(-c2ccc(F)cc2)n1CCC(O)CC(O)CC(=O)O,H: Carboxyl,8.255272505103306,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0251
-414,Veratric acid,1993/7/2,COc1ccc(C(=O)O)cc1OC,H: Carboxyl,3.886490725172482,1.5,0,24.85,apparent,10.1007/s11172-008-0043-6,train,MG_0252
+414,Veratric acid,93-07-2,COc1ccc(C(=O)O)cc1OC,H: Carboxyl,3.886490725172482,1.5,0,24.85,apparent,10.1007/s11172-008-0043-6,train,MG_0252
 415,Clopidogrel carboxylic acid,,O=C(O)[C@H](c1ccccc1Cl)N1CCc2sccc2C1,H: Carboxyl,5.243864489434077,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0253
 416,Diclofenac,,O=C(O)Cc1ccccc1Nc1c(Cl)cccc1Cl,H: Carboxyl,5.919078092376074,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0254
 417,diclofenac,15307-86-5,O=C(O)Cc1ccccc1Nc1c(Cl)cccc1Cl,H: Carboxyl,5.975651231,8.0,0,,second-order (aqueous O3),10.1016/j.watres.2012.06.006,train,MG_0254
@@ -472,8 +472,8 @@
 471,AcSer,16354-58-8,CC(=O)N[C@@H](CO)C(=O)O,H: Carboxyl,1.130333768495006,6.8,0,,measured at reported pH,10.1021/ja00335a038,test,MG_0285
 472,Anabaenopeptin A,,CC(C)[C@@H]1NC(=O)[C@H](NC(=O)N[C@@H](Cc2ccc(O)cc2)C(=O)O)CCCCNC(=O)[C@H](Cc2ccccc2)NC(=O)[C@H](C)N(C)C(=O)[C@H](CCc2ccc(O)cc2)NC1=O,H: Carboxyl,6.079181246047625,7.0,0,22,apparent,10.1021/acs.est.4c02242,test,MG_0286
 473,Anabaenopeptin A,,CC(C)[C@@H]1NC(=O)[C@H](NC(=O)N[C@@H](Cc2ccc(O)cc2)C(=O)O)CCCCNC(=O)[C@H](Cc2ccccc2)NC(=O)[C@H](C)N(C)C(=O)[C@H](CCc2ccc(O)cc2)NC1=O,H: Carboxyl,6.886490725172482,8.0,0,22,apparent,10.1021/acs.est.4c02242,train,MG_0286
-474,AcHis,2497/2/1,CC(=O)N[C@@H](Cc1c[nH]cn1)C(=O)O,H: Carboxyl,5.929418926,7.0,1,,second-order (aqueous O3),NIST,train,MG_0287
-475,Lys,6899/6/5,NCCCC[C@H](N)C(=O)O,H: Carboxyl,2.079181246,7.0,0,,second-order (aqueous O3),NIST,train,MG_0288
+474,AcHis,2497-02-1,CC(=O)N[C@@H](Cc1c[nH]cn1)C(=O)O,H: Carboxyl,5.929418926,7.0,1,,second-order (aqueous O3),NIST,train,MG_0287
+475,Lys,56-87-1,NCCCC[C@H](N)C(=O)O,H: Carboxyl,2.079181246,7.0,0,,second-order (aqueous O3),NIST,train,MG_0288
 476,4'-Hydroxydiclofenac,,O=C(O)Cc1ccccc1Nc1c(Cl)cc(O)cc1Cl,H: Carboxyl,0.8419848045901139,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0289
 477,3-butynoic acid,2345-51-9,C#CCC(=O)O,H: Carboxyl,2.301029995663981,2.3,0,20,apparent,10.1021/acs.est.4c07119,val,MG_0290
 478,3-butynoic acid,2345-51-9,C#CCC(=O)O,H: Carboxyl,2.792391689498254,7.0,0,20,apparent,10.1021/acs.est.4c07119,train,MG_0290
@@ -481,7 +481,7 @@
 480,Ferulic acid,,COc1cc(C=CC(=O)O)ccc1O,H: Carboxyl,6.204119982655925,5.0,0,20,apparent,10.1016/s0043-1354(00)00343-2,train,MG_0291
 481,Ferulic acid,,COc1cc(C=CC(=O)O)ccc1O,H: Carboxyl,6.278753600952829,7.0,0,20,apparent,10.1016/s0043-1354(00)00343-2,train,MG_0291
 482,Ferulic acid,,COc1cc(C=CC(=O)O)ccc1O,H: Carboxyl,6.354108439147401,9.0,0,20,apparent,10.1016/s0043-1354(00)00343-2,train,MG_0291
-483,Val,7004/3/7,CC(C)[C@H](N)C(=O)O,H: Carboxyl,1.602059991,7.0,0,,second-order (aqueous O3),NIST,train,MG_0292
+483,Val,7004-03-7,CC(C)[C@H](N)C(=O)O,H: Carboxyl,1.602059991,7.0,0,,second-order (aqueous O3),NIST,train,MG_0292
 484,Metolachlor oxanilic acid,152019-73-3,CCc1cccc(C)c1N(C(=O)C(=O)O)C(C)COC,H: Carboxyl,0.8450980400142568,2.0,0,,apparent,10.1016/j.watres.2015.12.048,train,MG_0293
 485,Gallic acid,,O=C(O)c1cc(O)c(O)c(O)c1,H: Carboxyl,5.462397997898957,5.0,0,20,apparent,10.1016/j.desal.2009.04.014,train,MG_0294
 486,Amoxicillin,81030-75-3,CC1(C)S[C@@H]2[C@H](NC(=O)[C@H](N)c3ccc(O)cc3)C(=O)N2[C@H]1C(=O)O,H: Carboxyl,3.361727836,2.5,0,,second-order (aqueous O3),10.1016/j.chemosphere.2008.08.033,val,MG_0295
@@ -499,7 +499,7 @@
 498,6-aminopenicillanic acid,,CC1(C)S[C@@H]2[C@H](N)C(=O)N2[C@H]1C(=O)O,H: Carboxyl,3.785329835010767,6.0,0,23,apparent,10.1016/j.watres.2025.124649,train,MG_0303
 499,p-Coumaric acid,,O=C(O)C=Cc1ccc(O)cc1,H: Carboxyl,4.681241237375588,5.0,0,20,apparent,10.1016/j.desal.2009.04.014,train,MG_0304
 500,p-coumaric,501-98-4,O=C(O)C=Cc1ccc(O)cc1,H: Carboxyl,6.61,7.0,0,,second-order (aqueous O3),10.1016/j.scitotenv.2020.136816,test,MG_0304
-501,(E)-Hex-2-enoate,1577-22-2​,CCC/C=C/C(=O)[O-],H: Carboxyl,5.531478917,7.0,1,,species-specific,NIST,train,MG_0305
+501,(E)-Hex-2-enoate,13419-69-7,CCC/C=C/C(=O)[O-],H: Carboxyl,5.531478917,7.0,1,,species-specific,NIST,train,MG_0305
 502,Limononic acid,,C=C(C)C(CCC(C)=O)CC(=O)O,H: Carboxyl,4.623249290397901,2.0,0,24.85,apparent,10.1021/acs.est.7b04867,train,MG_0306
 503,Daminozide,,CN(C)NC(=O)CCC(=O)O,H: Carboxyl,4.973127853599698,3.0,0,,apparent,10.1016/j.watres.2016.08.054,val,MG_0307
 504,Daminozide,,CN(C)NC(=O)CCC(=O)O,H: Carboxyl,5.698970004336019,7.0,0,,apparent,10.1016/j.watres.2016.08.054,train,MG_0307
@@ -551,8 +551,8 @@
 550,Methionine sulfoxide,454-41-1,CS(=O)CC[C@H](N)C(=O)O,H: Carboxyl,4.819543936,7.0,1,,species-specific,NIST,train,MG_0324
 551,tryptophan,153-94-6,N[C@@H](Cc1c[nH]c2ccccc12)C(=O)O,H: Carboxyl,4.75,7.0,0,,second-order (aqueous O3),10.1016/j.scitotenv.2020.136816,train,MG_0325
 552,tryptophan,153-94-6,N[C@@H](Cc1c[nH]c2ccccc12)C(=O)O,H: Carboxyl,6.84509804,8.0,0,,second-order (aqueous O3),10.1016/j.scitotenv.2020.136816,train,MG_0325
-553,Ala,​56-41-7,C[C@H](N)C(=O)O,H: Carboxyl,1.397940009,7.0,0,,second-order (aqueous O3),NIST,train,MG_0326
-554,acetic acid,2845/3/6,CC(=O)O,H: Carboxyl,-1.522878745,7.0,1,,second-order (aqueous O3),10.1016/j.cej.2018.10.191,train,MG_0327
+553,Ala,56-41-7,C[C@H](N)C(=O)O,H: Carboxyl,1.397940009,7.0,0,,second-order (aqueous O3),NIST,train,MG_0326
+554,acetic acid,64-19-7,CC(=O)O,H: Carboxyl,-1.522878745,7.0,1,,second-order (aqueous O3),10.1016/j.cej.2018.10.191,train,MG_0327
 555,Telmisartan-O-acyl-glucuronide,,CCCc1nc2c(C)cc(-c3nc4ccccc4n3C)cc2n1Cc1ccc(-c2ccccc2C(=O)O[C@@H]2O[C@H](C(=O)O)[C@@H](O)[C@H](O)[C@H]2O)cc1,H: Carboxyl,2.045322978786658,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0328
 556,Fenoprofen,31879-05-7,CC(C(=O)O)c1cccc(Oc2ccccc2)c1,H: Carboxyl,5.152288344,8.0,0,,second-order (aqueous O3),10.1002/ep.12306,train,MG_0329
 557,D-Galactonic acid,,O=C(O)[C@H](O)[C@@H](O)[C@@H](O)[C@H](O)CO,H: Carboxyl,-0.66,7.0,1,,second-order (aqueous O3),10.1016/j.jece.2024.112473,train,MG_0330
@@ -590,7 +590,7 @@
 589,"2,4-Dihydroxybenzoic acid",,O=C(O)c1ccc(O)cc1O,H: Carboxyl,6.037426497940624,5.0,0,20,apparent,10.1016/s0043-1354(00)00343-2,test,MG_0343
 590,"2,4-Dihydroxybenzoic acid",,O=C(O)c1ccc(O)cc1O,H: Carboxyl,6.421603926869831,7.0,0,20,apparent,10.1016/s0043-1354(00)00343-2,train,MG_0343
 591,"2,4-Dihydroxybenzoic acid",,O=C(O)c1ccc(O)cc1O,H: Carboxyl,6.650307523131937,9.0,0,20,apparent,10.1016/s0043-1354(00)00343-2,train,MG_0343
-592,Beta-N-methylamino-L-alanine,15920-93-1​,CNC[C@H](N)C(=O)O,H: Carboxyl,7.531478917,6.5,0,,second-order (aqueous O3),10.1016/j.watres.2018.05.056,train,MG_0344
+592,Beta-N-methylamino-L-alanine,15920-93-1,CNC[C@H](N)C(=O)O,H: Carboxyl,7.531478917,6.5,0,,second-order (aqueous O3),10.1016/j.watres.2018.05.056,train,MG_0344
 593,Beta-N-methylamino-L-alanine,15920-93-1,CNC[C@H](N)C(=O)O,H: Carboxyl,7.755874856,7.0,0,,second-order (aqueous O3),10.1016/j.watres.2018.05.056,train,MG_0344
 594,Beta-N-methylamino-L-alanine,15920-93-1,CNC[C@H](N)C(=O)O,H: Carboxyl,9.558708571,8.5,0,,second-order (aqueous O3),10.1016/j.watres.2018.05.056,train,MG_0344
 595,adipic acid monoethyl ester,626-86-8,CCOC(=O)CCCCC(=O)O,H: Carboxyl,-2.522878745,7.0,1,,second-order (aqueous O3),10.1016/j.watres.2012.06.006,train,MG_0345
@@ -606,7 +606,7 @@
 605,trans-Cinnamic acid,,O=C(O)/C=C/c1ccccc1,H: Carboxyl,5.887617300335736,8.1,0,20,apparent,10.1021/acs.est.8b06645,val,MG_0348
 606,trans-Cinnamic acid,,O=C(O)/C=C/c1ccccc1,H: Carboxyl,5.905795880367869,9.1,0,20,apparent,10.1021/acs.est.8b06645,train,MG_0348
 607,4-Cl-2-CH3C6H3OCH2CO2H,94-74-6,Cc1cc(Cl)ccc1OCC(=O)O,H: Carboxyl,1.84509804,2.0,0,,second-order (aqueous O3),NIST,train,MG_0349
-608,4-Chloro-2-methylphenoxy,​94-74-6,Cc1cc(Cl)ccc1OCC(=O)O,H: Carboxyl,1.62324929,7.5,0,,second-order (aqueous O3),NIST,test,MG_0349
+608,4-Chloro-2-methylphenoxy,94-74-6,Cc1cc(Cl)ccc1OCC(=O)O,H: Carboxyl,1.62324929,7.5,0,,second-order (aqueous O3),NIST,test,MG_0349
 609,vanillic acid,121-34-6,COc1cc(C(=O)O)ccc1O,H: Carboxyl,6.6,7.0,0,,second-order (aqueous O3),10.1016/j.scitotenv.2020.136816,train,MG_0350
 610,2-(4-Chloro-2-methylphenoxy)propionic acid,93-65-2,Cc1cc(Cl)ccc1OC(C)C(=O)O,H: Carboxyl,1.462397998,2.0,0,,second-order (aqueous O3),NIST,train,MG_0351
 611,Fenozan,,CC(C)(C)c1cc(CCC(=O)O)cc(C(C)(C)C)c1O,H: Carboxyl,4.122215878272827,7.0,0,22,apparent,10.1016/j.envint.2025.109709,train,MG_0352
@@ -617,11 +617,11 @@
 616,Phenolic-glucuronide,,O=C(O)[C@H]1O[C@@H](Oc2ccccc2)[C@H](O)[C@@H](O)[C@@H]1O,H: Carboxyl,1.133538908370218,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0355
 617,gentisic acid,490-79-9,O=C(O)c1cc(O)ccc1O,H: Carboxyl,6.39,7.0,0,,second-order (aqueous O3),10.1016/j.scitotenv.2020.136816,train,MG_0356
 618,O-Des[2-aminoethyl]-O-carboxymethyl-dehydroamlodipine,,CCOC(=O)c1c(COCC(=O)O)nc(C)c(C(=O)OC)c1-c1ccccc1Cl,H: Carboxyl,-0.3968556273798176,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0357
-619,CH3CH2CO2-,1972/3/7,CCC(=O)[O-],H: Carboxyl,-3.0,7.0,1,,species-specific,NIST,train,MG_0358
+619,CH3CH2CO2-,72-03-7,CCC(=O)[O-],H: Carboxyl,-3.0,7.0,1,,species-specific,NIST,train,MG_0358
 620,propionic acid,,CCC(=O)O,H: Carboxyl,-2.69897,5.0,0,,second-order (aqueous O3),10.1016/j.jece.2024.112473,train,MG_0358
 621,3-(2-Furyl)propanoic acid,,O=C(O)CCc1ccco1,H: Carboxyl,6.505149978319906,7.0,0,,apparent,10.1016/j.watres.2021.117487,train,MG_0359
 622,4-nitro-cinnamic acid (anion),619-89-6,O=C(O)C=Cc1ccc([N+](=O)[O-])cc1,H: Carboxyl,5.079181246,7.0,1,,species-specific,10.1016/j.watres.2012.06.006,train,MG_0360
-623,p-chlorobenzoic acid,1974/11/3,O=C(O)c1ccc(Cl)cc1,H: Carboxyl,0.653212514,7.0,1,,second-order (aqueous O3),10.1016/j.watres.2012.06.006,train,MG_0361
+623,p-chlorobenzoic acid,74-11-3,O=C(O)c1ccc(Cl)cc1,H: Carboxyl,0.653212514,7.0,1,,second-order (aqueous O3),10.1016/j.watres.2012.06.006,train,MG_0361
 624,CysSH,4371-52-2,N[C@@H](CS)C(=O)O,H: Carboxyl,4.477121254719663,2.0,0,,measured at reported pH,10.1016/0043-1354(83)90099-4,train,MG_0362
 625,CysSH,4371-52-2,N[C@@H](CS)C(=O)O,H: Carboxyl,6.602059991,7.0,0,,second-order (aqueous O3),NIST,val,MG_0362
 626,Cysteine,,NC(CS)C(=O)O,H: Carboxyl,4.397940008672037,1.75,0,,apparent,10.1021/ja00335a038,test,MG_0362
@@ -638,7 +638,7 @@
 637,3-[(4-Chlorobenzoyl)amino]propanoic acid,,O=C(O)CCNC(=O)c1ccc(Cl)cc1,H: Carboxyl,-0.712198270069774,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0370
 638,Anabaenopeptin B,,CC(C)[C@@H]1NC(=O)[C@H](NC(=O)N[C@H](CCCN=C(N)N)C(=O)O)CCCCNC(=O)[C@H](Cc2ccccc2)NC(=O)[C@H](C)N(C)C(=O)[C@H](CCc2ccc(O)cc2)NC1=O,H: Carboxyl,5.986771734266245,7.0,0,22,apparent,10.1021/acs.est.4c02242,val,MG_0371
 639,Anabaenopeptin B,,CC(C)[C@@H]1NC(=O)[C@H](NC(=O)N[C@H](CCCN=C(N)N)C(=O)O)CCCCNC(=O)[C@H](Cc2ccccc2)NC(=O)[C@H](C)N(C)C(=O)[C@H](CCc2ccc(O)cc2)NC1=O,H: Carboxyl,6.770852011642144,8.0,0,22,apparent,10.1021/acs.est.4c02242,train,MG_0371
-640,Gln,6899/4/3,NC(=O)CC[C@H](N)C(=O)O,H: Carboxyl,1.903089987,7.0,0,,second-order (aqueous O3),NIST,train,MG_0372
+640,Gln,6899-04-3,NC(=O)CC[C@H](N)C(=O)O,H: Carboxyl,1.903089987,7.0,0,,second-order (aqueous O3),NIST,train,MG_0372
 641,cetirizine,,O=C(O)COCCN1CCN([C@H](c2ccccc2)c2ccc(Cl)cc2)CC1,H: Carboxyl,5.230449,7.0,0,,second-order (aqueous O3),10.1016/j.jece.2024.112473,train,MG_0373
 642,Cetirizine,,O=C(O)COCCN1CCN(C(c2ccccc2)c2ccc(Cl)cc2)CC1,H: Carboxyl,3.785329835010767,2.0,0,,apparent,10.1016/j.watres.2016.02.020,train,MG_0373
 643,Cetirizine,,O=C(O)COCCN1CCN(C(c2ccccc2)c2ccc(Cl)cc2)CC1,H: Carboxyl,3.799340549453582,3.0,0,,apparent,10.1016/j.watres.2016.02.020,test,MG_0373
@@ -652,8 +652,8 @@
 651,"2-(2,4,5-Trichlorophenoxy)propionic acid",93-72-1,CC(Oc1cc(Cl)c(Cl)cc1Cl)C(=O)O,H: Carboxyl,0.949390007,7.0,1,,second-order (aqueous O3),NIST,train,MG_0374
 652,Furosemide,54-31-9,NS(=O)(=O)c1cc(C(=O)O)c(NCc2ccco2)cc1Cl,H: Carboxyl,6.342422680822207,7.0,0,,second-order (aqueous O3),10.1016/j.watres.2021.117487,train,MG_0375
 653,"Furan-2,5-dicarboxylic acid",,O=C(O)c1ccc(C(=O)O)o1,I: Dicarboxylic,4.929418925714293,7.0,0,,apparent,10.1016/j.watres.2021.117487,train,MG_0376
-654,Asp,6899/3/2,N[C@@H](CC(=O)O)C(=O)O,I: Dicarboxylic,1.698970004,7.0,0,,second-order (aqueous O3),NIST,train,MG_0377
-655,CaEDTA2—,​6766-87-6,O=C([O-])CN(CCN(CC(=O)[O-])C(=O)[O-])C(=O)[O-].[Ca+2],I: Dicarboxylic,5.0,7.0,1,,second-order (aqueous O3),10.1039/b004417m,train,MG_0378
+654,Asp,6899-03-2,N[C@@H](CC(=O)O)C(=O)O,I: Dicarboxylic,1.698970004,7.0,0,,second-order (aqueous O3),NIST,train,MG_0377
+655,CaEDTA2—,6766-87-6,O=C([O-])CN(CCN(CC(=O)[O-])C(=O)[O-])C(=O)[O-].[Ca+2],I: Dicarboxylic,5.0,7.0,1,,second-order (aqueous O3),10.1039/b004417m,train,MG_0378
 656,Carboxyibuprofen,,CC(Cc1ccc(C(C)C(=O)O)cc1)C(=O)O,I: Dicarboxylic,1.071882007306125,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0379
 657,Sacubitrilat (LBQ657),,C[C@H](C[C@@H](Cc1ccc(-c2ccccc2)cc1)NC(=O)CCC(=O)O)C(=O)O,I: Dicarboxylic,1.222716471147583,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0380
 658,Mucic acid,,O=C(O)[C@@H](O)[C@H](O)[C@H](O)[C@@H](O)C(=O)O,I: Dicarboxylic,-1.12,7.0,1,,second-order (aqueous O3),10.1016/j.jece.2024.112473,train,MG_0381
@@ -689,7 +689,7 @@
 688,maleic acid,110-16-7,O=C(O)/C=C\C(=O)O,I: Dicarboxylic,2.986771734266245,1.7,0,20,apparent,10.1021/acs.est.4c07119,train,MG_0395
 689,maleic acid,110-16-7,O=C(O)/C=C\C(=O)O,I: Dicarboxylic,3.568201724066995,6.0,0,20,apparent,10.1021/acs.est.4c07119,train,MG_0395
 690,maleic acid,110-16-7,O=C(O)/C=C\C(=O)O,I: Dicarboxylic,3.716003343634799,7.8,0,20,apparent,10.1021/acs.est.4c07119,train,MG_0395
-691,Glutamic acid,6899/5/4,N[C@@H](CCC(=O)O)C(=O)O,I: Dicarboxylic,1.77815125,7.0,0,,second-order (aqueous O3),NIST,train,MG_0396
+691,Glutamic acid,6899-05-4,N[C@@H](CCC(=O)O)C(=O)O,I: Dicarboxylic,1.77815125,7.0,0,,second-order (aqueous O3),NIST,train,MG_0396
 692,Adipic acid,,O=C(O)CCCCC(=O)O,I: Dicarboxylic,-2.52288,7.0,1,,second-order (aqueous O3),10.1016/j.jece.2024.112473,train,MG_0397
 693,"3,3-dithiodipropionic acid",,O=C(O)CCSSCCC(=O)O,I: Dicarboxylic,4.944482672150168,3.0,0,23,apparent,10.1016/j.watres.2025.124649,train,MG_0398
 694,"3,3-dithiodipropionic acid",,O=C(O)CCSSCCC(=O)O,I: Dicarboxylic,5.462397997898957,7.0,0,23,apparent,10.1016/j.watres.2025.124649,test,MG_0398
@@ -704,7 +704,7 @@
 703,3-Bromopropene,106-95-6,C=CCBr,J: Halogenated,-1.15490196,7.0,1,,second-order (aqueous O3),10.1007/s10975-005-0142-4,train,MG_0403
 704,vinyl chloride,21370-57-0,C=CCl,J: Halogenated,4.146128036,7.0,1,,non-dissociating,10.1016/j.watres.2012.06.006,train,MG_0404
 705,"1,2,3-trichloropropane",96-18-4,ClCC(Cl)CCl,J: Halogenated,-0.0604807473813814,2.0,0,,apparent,10.1016/j.watres.2015.12.048,train,MG_0405
-706,chloro-methyl-isothiazolinone,26172-55-4​,Cn1sc(Cl)cc1=O,J: Halogenated,0.963787827,7.0,1,,second-order (aqueous O3),10.1016/j.jhazmat.2019.121898,train,MG_0406
+706,chloro-methyl-isothiazolinone,26172-55-4,Cn1sc(Cl)cc1=O,J: Halogenated,0.963787827,7.0,1,,second-order (aqueous O3),10.1016/j.jhazmat.2019.121898,train,MG_0406
 707,Bromoform,2909-52-6,BrC(Br)Br,J: Halogenated,-0.698970004,7.0,1,,second-order (aqueous O3),10.1016/0043-1354(83)90098-2,train,MG_0407
 708,"cis-1,4-dichloro-2-butene",1476-11-5,ClC/C=C\CCl,J: Halogenated,4.278753600952829,2.3,0,20,measured at reported pH,10.1021/acs.est.4c07119,train,MG_0408
 709,3-Chlorocatechol,,Oc1cccc(Cl)c1O,J: Halogenated,3.56,7.0,1,,second-order (aqueous O3),10.1016/j.jece.2024.112473,train,MG_0409
@@ -729,7 +729,7 @@
 728,"2,4,6-Trichlorophenol",,Oc1c(Cl)cc(Cl)cc1Cl,J: Halogenated,3.977174676020188,2.0,0,20,apparent,10.1016/s0304-3894(00)00269-7,train,MG_0417
 729,"2,4,6-Trichlorophenol",,Oc1c(Cl)cc(Cl)cc1Cl,J: Halogenated,4.315676520348013,2.5,0,20,apparent,10.1016/s0304-3894(00)00269-7,train,MG_0417
 730,"2,4,6-Trichlorophenol",,Oc1c(Cl)cc(Cl)cc1Cl,J: Halogenated,4.676483268736462,3.0,0,20,apparent,10.1016/s0304-3894(00)00269-7,test,MG_0417
-731,"2,4,6-trichlorophenol",1988/6/2,Oc1c(Cl)cc(Cl)cc1Cl,J: Halogenated,4.498310553789601,7.0,0,30,measured at reported pH,10.1021/acs.iecr.9b00337,train,MG_0417
+731,"2,4,6-trichlorophenol",88-06-2,Oc1c(Cl)cc(Cl)cc1Cl,J: Halogenated,4.498310553789601,7.0,0,30,measured at reported pH,10.1021/acs.iecr.9b00337,train,MG_0417
 732,"(Z)-1,1,2,3,4-pentachlorobuta-1,3-diene",,Cl/C=C(\Cl)C(Cl)=C(Cl)Cl,J: Halogenated,-0.0969100130080563,2.0,0,,measured at reported pH,10.1021/acs.est.6b04506,train,MG_0418
 733,Chlorobenzene,108-90-7,Clc1ccccc1,J: Halogenated,-0.1249387366082999,2.0,0,23,non-dissociating,10.1016/0043-1354(83)90098-2,train,MG_0419
 734,chlorophene,120-32-1,Oc1ccc(Cl)cc1Cc1ccccc1,J: Halogenated,3.222716471,3.0,0,,second-order (aqueous O3),10.1016/j.scitotenv.2020.136816,train,MG_0420
@@ -774,9 +774,9 @@
 773,4-Chlorophenol,,Oc1ccc(Cl)cc1,J: Halogenated,3.386855529184724,3.0,0,20,apparent,10.1016/s0304-3894(00)00269-7,train,MG_0437
 774,4-chlorophenol,106-48-9,Oc1ccc(Cl)cc1,J: Halogenated,6.826722520168993,7.0,0,30,measured at reported pH,10.1021/acs.iecr.9b00337,val,MG_0437
 775,Trichloroethylene,,ClC=C(Cl)Cl,J: Halogenated,1.230448921378274,2.0,0,20,non-dissociating,10.1016/0043-1354(83)90098-2,train,MG_0438
-776,ClCHCCl2,1979/1/6,ClC=C(Cl)Cl,J: Halogenated,1.643452676,4.0,0,,second-order (aqueous O3),NIST,train,MG_0438
-777,ClCHCCl2,1979/1/6,ClC=C(Cl)Cl,J: Halogenated,2.204119983,6.9,0,,second-order (aqueous O3),NIST,train,MG_0438
-778,trichloroethene,1979/1/6,ClC=C(Cl)Cl,J: Halogenated,1.23,7.0,0,,second-order (aqueous O3),10.1016/0043-1354(91)90155-j,test,MG_0438
+776,ClCHCCl2,79-01-6,ClC=C(Cl)Cl,J: Halogenated,1.643452676,4.0,0,,second-order (aqueous O3),NIST,train,MG_0438
+777,ClCHCCl2,79-01-6,ClC=C(Cl)Cl,J: Halogenated,2.204119983,6.9,0,,second-order (aqueous O3),NIST,train,MG_0438
+778,trichloroethene,79-01-6,ClC=C(Cl)Cl,J: Halogenated,1.23,7.0,0,,second-order (aqueous O3),10.1016/0043-1354(91)90155-j,test,MG_0438
 779,"(Z)-1,1,3,4-tetrachlorobuta-1,3-diene",,Cl/C=C(\Cl)C=C(Cl)Cl,J: Halogenated,2.602059991327963,2.0,0,,measured at reported pH,10.1021/acs.est.6b04506,train,MG_0439
 780,"3,4-Dichlorobutene-1",310447-99-5,C=CC(Cl)CCl,J: Halogenated,-1.581698709,7.0,1,,second-order (aqueous O3),10.1007/s10975-005-0142-4,train,MG_0440
 781,CH3CHCCl2,563-58-6,CC=C(Cl)Cl,J: Halogenated,2.973127854,2.0,0,,second-order (aqueous O3),NIST,train,MG_0441
@@ -880,7 +880,7 @@
 879,methanesulfinic acid,,CS(=O)O,L: Oxidized sulfur compounds,6.146128035678238,2.0,0,23,apparent,10.1016/j.watres.2025.124649,train,MG_0492
 880,methanesulfinic acid,,CS(=O)O,L: Oxidized sulfur compounds,6.176091259055681,3.0,0,23,apparent,10.1016/j.watres.2025.124649,val,MG_0492
 881,methanesulfinic acid,,CS(=O)O,L: Oxidized sulfur compounds,6.204119982655925,7.0,0,23,apparent,10.1016/j.watres.2025.124649,train,MG_0492
-882,"naphthalene-1,5-disulfonic acid",1981/4/9,O=S(=O)(O)c1cccc2c(S(=O)(=O)O)cccc12,L: Oxidized sulfur compounds,1.372912002970106,2.0,0,25,second-order (aqueous O3),10.1039/B108194B,train,MG_0493
+882,"naphthalene-1,5-disulfonic acid",81-04-9,O=S(=O)(O)c1cccc2c(S(=O)(=O)O)cccc12,L: Oxidized sulfur compounds,1.372912002970106,2.0,0,25,second-order (aqueous O3),10.1039/B108194B,train,MG_0493
 883,Sotalol,3930-20-9,CC(C)NCC(O)c1ccc(NS(C)(=O)=O)cc1,L: Oxidized sulfur compounds,4.278753601,7.0,1,,second-order (aqueous O3),10.1016/j.watres.2012.06.006,train,MG_0494
 884,(S)-S-tert-butyl 2-methylpropane-2-sulfinothioate,,CC(C)(C)S[S@](=O)C(C)(C)C,L: Oxidized sulfur compounds,0.7160033436347992,7.0,0,23,apparent,10.1016/j.watres.2025.124649,train,MG_0495
 885,"naphthalene-1,3,6-trisulfonic acid",86-66-8,O=S(=O)(O)c1ccc2c(S(=O)(=O)O)cc(S(=O)(=O)O)cc2c1,L: Oxidized sulfur compounds,0.8260748027008264,2.0,0,25,second-order (aqueous O3),10.1039/B108194B,train,MG_0496
@@ -895,7 +895,7 @@
 894,2-mercaptoethanol,,OCCS,M: Thiol,5.991226075692495,5.6,0,23,apparent,10.1016/j.watres.2025.124649,test,MG_0498
 895,2-mercaptoethanol,,OCCS,M: Thiol,6.146128035678238,7.9,0,23,apparent,10.1016/j.watres.2025.124649,test,MG_0498
 896,2-mercaptoethanol,,OCCS,M: Thiol,6.146128035678238,9.0,0,23,apparent,10.1016/j.watres.2025.124649,train,MG_0498
-897,C2H5SH,1975/8/1,CCS,M: Thiol,5.477121255,4.7,0,,second-order (aqueous O3),10.1016/j.cej.2018.11.005,train,MG_0499
+897,C2H5SH,75-08-1,CCS,M: Thiol,5.477121255,4.7,0,,second-order (aqueous O3),10.1016/j.cej.2018.11.005,train,MG_0499
 898,Dimethyldithiocarbamate,,CN(C)C(=S)[S-],M: Thiol,6.5910646070265,8.0,0,,apparent,10.1021/es062484q,train,MG_0500
 899,thiophenol,,Sc1ccccc1,M: Thiol,5.857332496431268,2.5,0,23,apparent,10.1016/j.watres.2025.124649,train,MG_0501
 900,thiophenol,,Sc1ccccc1,M: Thiol,6.431363764158987,6.3,0,23,apparent,10.1016/j.watres.2025.124649,val,MG_0501
@@ -905,7 +905,7 @@
 904,n-Butyl xanthate (potassium salt),,CCCCOC(=S)[S-],M: Thiol,2.229681842317676,4.0,0,19.85,apparent,"张萌、柳建设（2011）环境科学学报 31(3), 511–517 表2",test,MG_0502
 905,"1,4-Dithiothreitol",,O[C@H](CS)[C@H](O)CS,M: Thiol,5.23,7.0,1,,second-order (aqueous O3),10.1016/j.jece.2024.112473,train,MG_0503
 906,tert-butyl thiol,,CC(C)(C)S,M: Thiol,5.806179973983888,7.0,0,23,apparent,10.1016/j.watres.2025.124649,train,MG_0504
-907,octocrylene,6197-30-4​,CCCCC(CC)COC(=O)C(C#N)=C(c1ccccc1)c1ccccc1,N: Nitrile,0.1986570869544226,2.0,0,,second-order (aqueous O3),10.1016/j.jhazmat.2017.05.016,train,MG_0505
+907,octocrylene,6197-30-4,CCCCC(CC)COC(=O)C(C#N)=C(c1ccccc1)c1ccccc1,N: Nitrile,0.1986570869544226,2.0,0,,second-order (aqueous O3),10.1016/j.jhazmat.2017.05.016,train,MG_0505
 908,cyanazine,21725-46-2,CCNc1nc(Cl)nc(NC(C)(C)C#N)n1,N: Nitrile,0.409933123,5.0,0,,second-order (aqueous O3),10.1080/01919519408552499,train,MG_0506
 909,cyanazine,21725-46-2,CCNc1nc(Cl)nc(NC(C)(C)C#N)n1,N: Nitrile,0.86569606,7.0,0,,second-order (aqueous O3),10.1080/01919519408552499,train,MG_0506
 910,H2CCHCN,107-13-1,C=CC#N,N: Nitrile,2.919078092376074,6.2,0,,non-dissociating,10.1021/ja00335a038,test,MG_0507
@@ -954,10 +954,10 @@
 953,N-n-butyl-2-pyrrolidone,,CCCCN1CCCC1=O,P: Amide,0.9200000000000153,2.0,0,,second-order (aqueous O3),10.1080/01919512.2011.615720,train,MG_0543
 954,aldicarb sulfoxide,,CNC(=O)ON=CC(C)(C)S(C)=O,P: Amide,0.3424226808222063,7.0,0,23,apparent,10.1016/j.watres.2025.124649,train,MG_0544
 955,Metolachlor ethanesulfonic acid,171118-09-5,CCc1cccc(C)c1N(C(=O)CS(=O)(=O)O)C(C)COC,P: Amide,0.6989700043360189,2.0,0,,apparent,10.1016/j.watres.2015.12.048,train,MG_0545
-956,Phenacetin,​62-44-2,CCOc1ccc(NC(C)=O)cc1,P: Amide,2.33243846,2.5,0,,apparent,10.1016/j.chemosphere.2009.05.035,val,MG_0546
+956,Phenacetin,62-44-2,CCOc1ccc(NC(C)=O)cc1,P: Amide,2.33243846,2.5,0,,apparent,10.1016/j.chemosphere.2009.05.035,val,MG_0546
 957,Phenacetin,62-44-2,CCOc1ccc(NC(C)=O)cc1,P: Amide,3.041392685,5.0,0,,apparent,10.1016/j.chemosphere.2009.05.035,train,MG_0546
-958,Phenacetin,​62-44-2,CCOc1ccc(NC(C)=O)cc1,P: Amide,3.202059991,7.0,0,,apparent,10.1016/j.chemosphere.2009.05.035,train,MG_0546
-959,Phenacetin,​62-44-2,CCOc1ccc(NC(C)=O)cc1,P: Amide,3.204119983,9.0,0,,apparent,10.1016/j.chemosphere.2009.05.035,train,MG_0546
+958,Phenacetin,62-44-2,CCOc1ccc(NC(C)=O)cc1,P: Amide,3.202059991,7.0,0,,apparent,10.1016/j.chemosphere.2009.05.035,train,MG_0546
+959,Phenacetin,62-44-2,CCOc1ccc(NC(C)=O)cc1,P: Amide,3.204119983,9.0,0,,apparent,10.1016/j.chemosphere.2009.05.035,train,MG_0546
 960,Carbaryl,,CNC(=O)Oc1cccc2ccccc12,P: Amide,2.724275869600789,7.5,0,20,second-order (aqueous O3),10.1016/S0043-1354(99)00385-1,train,MG_0547
 961,N4-Acetylsulfapyridine,,CC(=O)Nc1ccc(S(=O)(=O)Nc2ccccn2)cc1,P: Amide,2.976197085327376,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0548
 962,molinate,,CCSC(=O)N1CCCCCC1,P: Amide,2.505149978319906,7.0,0,23,apparent,10.1016/j.watres.2025.124649,train,MG_0549
@@ -977,7 +977,7 @@
 976,N-dimethylpropyl-2-pyrrolidone,,CC(C)[C@H](C)N1CCCC1=O,P: Amide,0.5399999999999604,2.0,0,,second-order (aqueous O3),10.1080/01919512.2011.615720,train,MG_0561
 977,butachlor,23184-66-9,CCCCOCN(C(=O)CCl)c1c(CC)cccc1CC,P: Amide,0.725911632,7.0,1,,second-order (aqueous O3),10.1021/ie030229y,train,MG_0562
 978,Levetiracetam,,CC[C@@H](C(=N)O)N1CCCC1=O,P: Amide,-0.0915149811213502,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0563
-979,H2CCHCONH2,1979/6/1,C=CC(N)=O,P: Amide,5.0,7.0,1,,non-dissociating,NIST,train,MG_0564
+979,H2CCHCONH2,79-06-1,C=CC(N)=O,P: Amide,5.0,7.0,1,,non-dissociating,NIST,train,MG_0564
 980,Diltiazem,,COc1ccc([C@@H]2Sc3ccccc3N(CCN(C)C)C(=O)[C@@H]2OC(C)=O)cc1,P: Amide,5.866287339084195,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0565
 981,Paracetamol-sulfate,,CC(=O)Nc1ccc(OS(=O)(=O)O)cc1,P: Amide,0.5185139398778874,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0566
 982,propoxur,114-26-1,CNC(=O)Oc1ccccc1OC(C)C,P: Amide,5.36,7.0,0,,second-order (aqueous O3),10.1016/j.scitotenv.2020.136816,train,MG_0567
@@ -1000,7 +1000,7 @@
 999,Atenolol,,CC(C)NCC(O)COc1ccc(CC(N)=O)cc1,P: Amide,3.0,7.0,0,20,apparent,10.1016/j.watres.2025.124954,test,MG_0583
 1000,propachlor,1918-16-7,CC(C)N(C(=O)CCl)c1ccccc1,P: Amide,0.093421685,7.0,1,,second-order (aqueous O3),10.1021/ie030229y,train,MG_0584
 1001,DEET,134-62-3,CCN(CC)C(=O)c1cccc(C)c1,P: Amide,0.627365857,2.0,0,,second-order (aqueous O3),10.1016/j.apcatb.2016.09.029,val,MG_0585
-1002,"N,N-diethyl-m-toluamide",2728/5/4,CCN(CC)C(=O)c1cccc(C)c1,P: Amide,-0.9,7.0,0,,second-order (aqueous O3),10.1016/j.watres.2012.06.006,train,MG_0585
+1002,"N,N-diethyl-m-toluamide",134-62-3,CCN(CC)C(=O)c1cccc(C)c1,P: Amide,-0.9,7.0,0,,second-order (aqueous O3),10.1016/j.watres.2012.06.006,train,MG_0585
 1003,N4-Acetylsulfadiazine,,CC(=O)Nc1ccc(S(=O)(=O)Nc2ncccn2)cc1,P: Amide,1.949390006644913,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0586
 1004,1-Pentyl-2-pyrrolidone,,CCCCCN1CCCC1=O,P: Amide,0.930000000000012,2.0,0,,second-order (aqueous O3),10.1080/01919512.2011.615720,train,MG_0587
 1005,Lidocaine,,CCN(CC)CC(=O)Nc1c(C)cccc1C,P: Amide,5.267953536862395,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0588
@@ -1027,7 +1027,7 @@
 1026,"(1,2-Dioxoethylene)bis(iminoethylene) bis(3-(3,5-di-tert-butyl-4-hydroxyphenyl)propionate)",,CC(C)(C)c1cc(CCC(=O)OCCNC(=O)C(=O)NCCOC(=O)CCc2cc(C(C)(C)C)c(O)c(C(C)(C)C)c2)cc(C(C)(C)C)c1O,P: Amide,3.614369839548289,7.0,0,22,apparent,10.1016/j.envint.2025.109709,train,MG_0596
 1027,Maleimide,541-59-3,O=C1C=CC(=O)N1,P: Amide,3.6232492903979,7.1,0,,apparent,10.1039/c9ew01078e,train,MG_0597
 1028,ronidazole,7681-76-7,Cn1c([N+](=O)[O-])cnc1COC(N)=O,P: Amide,1.94,7.0,0,,second-order (aqueous O3),10.1016/j.scitotenv.2020.136816,train,MG_0598
-1029,Thiazole-4-carboxamide,3575/9/5,NC(=O)c1cscn1,P: Amide,1.079181246047625,7.0,0,23,apparent,10.1021/acs.est.5c01323,train,MG_0599
+1029,Thiazole-4-carboxamide,3575-09-5,NC(=O)c1cscn1,P: Amide,1.079181246047625,7.0,0,23,apparent,10.1021/acs.est.5c01323,train,MG_0599
 1030,Aldicarb,,CNC(=O)O/N=C/C(C)(C)SC,P: Amide,5.954242509439325,2.0,0,23,apparent,10.1016/j.watres.2025.124649,val,MG_0600
 1031,N-acetylcysteine methylester,,COC(=O)C(CS)NC(C)=O,P: Amide,4.462397997898957,2.0,0,23,apparent,10.1016/j.watres.2025.124649,train,MG_0601
 1032,N-acetylcysteine methylester,,COC(=O)C(CS)NC(C)=O,P: Amide,4.785329835010767,2.6,0,23,apparent,10.1016/j.watres.2025.124649,test,MG_0601
@@ -1077,7 +1077,7 @@
 1076,N-Methylaniline,100-61-8,CNc1ccccc1,Q: Amine,6.146128036,7.0,1,,second-order (aqueous O3),10.1016/j.watres.2012.06.006,train,MG_0632
 1077,"2-Ethylidene-1,5-dimethyl-3,3-diphenylpyrrolidine (EDDP)",,C/C=C1\N(C)C(C)CC1(c1ccccc1)c1ccccc1,Q: Amine,4.99563519459755,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0633
 1078,1-methylpyrrolidine,120-94-5,CN1CCCC1,Q: Amine,6.301029996,7.0,1,,species-specific,10.1016/j.watres.2012.06.006,train,MG_0634
-1079,cyclohexanemethylamine,3218/2/8,NCC1CCCCC1,Q: Amine,4.851258349,7.0,1,,species-specific,10.1016/j.watres.2012.06.006,train,MG_0635
+1079,cyclohexanemethylamine,3218-02-8,NCC1CCCCC1,Q: Amine,4.851258349,7.0,1,,species-specific,10.1016/j.watres.2012.06.006,train,MG_0635
 1080,Fuchsin Basic,632-99-5,CC1=CC(=C(c2ccc(N)cc2)c2ccc(N)cc2)C=CC1=N.Cl,Q: Amine,0.73,7.0,1,,second-order (aqueous O3),10.1016/j.cej.2014.05.073,train,MG_0636
 1081,Methylamine,,CN,Q: Amine,1.322219294733919,7.0,0,20,apparent,10.1016/j.watres.2025.124954,train,MG_0637
 1082,Methylamine,56209-65-5,CN,Q: Amine,5.176091259,7.5,0,,second-order (aqueous O3),10.1016/j.watres.2012.11.033,test,MG_0637
@@ -1088,9 +1088,9 @@
 1087,8-Hydroxymirtazapine,,CN1CCN2c3ncc(O)cc3Cc3ccccc3C2C1,Q: Amine,7.732393759822968,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0642
 1088,deethylatrazine,6190-65-4,CC(C)Nc1nc(N)nc(Cl)n1,Q: Amine,-0.744727494896694,2.0,0,20,second-order (aqueous O3),10.1021/es990724e,train,MG_0643
 1089,Diphenylamine,,c1ccc(Nc2ccccc2)cc1,Q: Amine,7.176091259055681,7.0,0,22,apparent,10.1016/j.envint.2025.109709,train,MG_0644
-1090,3-I aniline,​626-01-7,Nc1cccc(I)c1,Q: Amine,6.870403905279027,6.5,0,,competition-kinetics apparent,10.1021/jf010123i,train,MG_0645
+1090,3-I aniline,626-01-7,Nc1cccc(I)c1,Q: Amine,6.870403905279027,6.5,0,,competition-kinetics apparent,10.1021/jf010123i,train,MG_0645
 1091,2-Hydroxytrimipramine,,CC(CN(C)C)CN1c2ccccc2CCc2cc(O)ccc21,Q: Amine,7.939519252618618,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0646
-1092,2-F aniline,348-54-9​,Nc1ccccc1F,Q: Amine,6.862131379313038,6.5,0,,competition-kinetics apparent,10.1021/jf010123i,train,MG_0647
+1092,2-F aniline,348-54-9,Nc1ccccc1F,Q: Amine,6.862131379313038,6.5,0,,competition-kinetics apparent,10.1021/jf010123i,train,MG_0647
 1093,"N,N-Diethylhydroxylamine",3710-84-7,CCN(O)CC,Q: Amine,5.832508912706237,7.0,0,,apparent,10.1016/j.watres.2019.03.089,train,MG_0648
 1094,"2-chloro-4-ethylamino-6-t-butylamino- 1,3,5-triazine 16",,CCNc1nc(Cl)nc(NC(C)(C)C)n1,Q: Amine,0.947924,3.0,0,,second-order (aqueous O3),10.1016/j.jece.2024.112473,train,MG_0649
 1095,N-Desmethylpheniramine,,CNCCC(c1ccccc1)c1ccccn1,Q: Amine,2.989004615698537,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0650
@@ -1112,7 +1112,7 @@
 1111,Deprenyl-N-oxide,,C#CC[N+](C)([O-])[C@H](C)Cc1ccccc1,Q: Amine,1.547774705387823,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0659
 1112,Dextrorphan,,CN1CC[C@@]23CCCC[C@@H]2[C@@H]1Cc1ccc(O)cc13,Q: Amine,6.272615060849399,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0660
 1113,Desloratadine,,Clc1ccc2c(c1)CCc1cccnc1C2=C1CCNCC1,Q: Amine,3.291146761731885,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0661
-1114,3-CH3 aniline,108-44-1​,Cc1cccc(N)c1,Q: Amine,7.273232834043045,6.5,0,,competition-kinetics apparent,10.1021/jf010123i,train,MG_0662
+1114,3-CH3 aniline,108-44-1,Cc1cccc(N)c1,Q: Amine,7.273232834043045,6.5,0,,competition-kinetics apparent,10.1021/jf010123i,train,MG_0662
 1115,"N,N-Dimethylaniline",,CN(C)c1ccccc1,Q: Amine,5.32221929473392,1.1,0,,apparent,10.1021/es062484q,train,MG_0663
 1116,"N,N-Dimethylaniline",,CN(C)c1ccccc1,Q: Amine,5.57978359661681,1.4,0,,apparent,10.1021/es062484q,train,MG_0663
 1117,"N,N-Dimethylaniline",58888-49-6,CN(C)c1ccccc1,Q: Amine,6.204119983,7.0,1,,second-order (aqueous O3),10.1016/j.watres.2012.06.006,train,MG_0663
@@ -1123,7 +1123,7 @@
 1122,Iminostilbene,,C1=Cc2ccccc2Nc2ccccc21,Q: Amine,7.880813592280791,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0668
 1123,N-Hydroxypiperidine,,ON1CCCCC1,Q: Amine,4.8,7.0,1,,second-order (aqueous O3),10.1016/j.jece.2024.112473,train,MG_0669
 1124,N-Hydroxypiperidine,4801-58-5,ON1CCCCC1,Q: Amine,4.886234202,12.0,0,,second-order (aqueous O3),10.1016/j.watres.2015.11.027,val,MG_0669
-1125,(CH3)2NCl,1585-74-6,CN(C)Cl,Q: Amine,3.278753601,1.6,0,,species-specific,,train,MG_0670
+1125,(CH3)2NCl,1585-74-6,CN(C)Cl,Q: Amine,3.278753601,1.6,0,,species-specific,10.1016/0043-1354(83)90270-1,train,MG_0670
 1126,Deprenyl,,C#CCN(C)[C@H](C)Cc1ccccc1,Q: Amine,5.968482948553935,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0671
 1127,Atrazine,1912-24-9,CCNc1nc(Cl)nc(NC(C)C)n1,Q: Amine,0.653212514,2.0,0,,second-order (aqueous O3),NIST,val,MG_0672
 1128,"2-chloro-4-ethylamino-6-isopropylamino-1,3,5-triazine 14",102029-43-6,CCNc1nc(Cl)nc(NC(C)C)n1,Q: Amine,0.875061263,2.5,0,,second-order (aqueous O3),10.1016/j.watres.2012.06.006,val,MG_0672
@@ -1158,8 +1158,8 @@
 1157,Aniline,,Nc1ccccc1,Q: Amine,7.857332496431268,9.5,0,20,apparent,10.1016/j.watres.2025.124954,val,MG_0684
 1158,Trazodone,,O=c1n(CCCN2CCN(c3cccc(Cl)c3)CC2)nc2ccccn12,Q: Amine,7.117271295655764,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0685
 1159,nortriptyline,72-69-5,CNCCC=C1c2ccccc2CCc2ccccc21,Q: Amine,3.44,7.0,0,,second-order (aqueous O3),10.1016/j.scitotenv.2020.136816,train,MG_0686
-1160,p-Hydroxyaniline,​123-30-8,Nc1ccc(O)cc1,Q: Amine,5.892094603,7.0,1,,second-order (aqueous O3),10.1016/j.watres.2012.06.006,train,MG_0687
-1161,3-Cl aniline,108-42-9​,Nc1cccc(Cl)c1,Q: Amine,6.894316062684439,6.5,0,,competition-kinetics apparent,10.1021/jf010123i,train,MG_0688
+1160,p-Hydroxyaniline,123-30-8,Nc1ccc(O)cc1,Q: Amine,5.892094603,7.0,1,,second-order (aqueous O3),10.1016/j.watres.2012.06.006,train,MG_0687
+1161,3-Cl aniline,108-42-9,Nc1cccc(Cl)c1,Q: Amine,6.894316062684439,6.5,0,,competition-kinetics apparent,10.1021/jf010123i,train,MG_0688
 1162,4-Cl aniline,106-47-8,Nc1ccc(Cl)cc1,Q: Amine,6.581580687,7.0,1,,second-order (aqueous O3),10.1016/j.watres.2012.06.006,train,MG_0689
 1163,Ethylamine,75-04-7,CCN,Q: Amine,1.322219294733919,7.0,0,,apparent,10.1016/j.watres.2019.03.089,train,MG_0690
 1164,CH3NHCl,6154-14-9,CNCl,Q: Amine,2.908485019,7.0,1,,second-order (aqueous O3),NIST,train,MG_0691
@@ -1196,7 +1196,7 @@
 1195,Benzylamine,,NCc1ccccc1,Q: Amine,2.204119982655925,7.0,0,20,apparent,10.1016/j.watres.2025.124954,train,MG_0711
 1196,Benzylamine,,NCc1ccccc1,Q: Amine,2.698970004336019,7.5,0,20,apparent,10.1016/j.watres.2025.124954,train,MG_0711
 1197,Benzylamine,,NCc1ccccc1,Q: Amine,3.176091259055681,8.0,0,20,apparent,10.1016/j.watres.2025.124954,train,MG_0711
-1198,"2-chloro-4,6-diisopropylamino-1,3,5-triazine 3",139-40-2​,CC(C)Nc1nc(Cl)nc(NC(C)C)n1,Q: Amine,0.184691431,3.0,0,,second-order (aqueous O3),10.1080/713610663,train,MG_0712
+1198,"2-chloro-4,6-diisopropylamino-1,3,5-triazine 3",139-40-2,CC(C)Nc1nc(Cl)nc(NC(C)C)n1,Q: Amine,0.184691431,3.0,0,,second-order (aqueous O3),10.1080/713610663,train,MG_0712
 1199,N-phenyl-1-naphthylamine,,c1ccc(Nc2cccc3ccccc23)cc1,Q: Amine,6.934498451243568,7.0,0,22,apparent,10.1016/j.envint.2025.109709,train,MG_0713
 1200,5-Fluorocytosine,,Nc1[nH]c(=O)ncc1F,Q: Amine,4.385010124593375,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0714
 1201,Metformin,,CN(C)C(=N)N=C(N)N,Q: Amine,0.0791812460476248,7.0,0,,measured at reported pH,10.1016/j.watres.2012.09.026,train,MG_0715
@@ -1230,7 +1230,7 @@
 1229,"2-Phosphonobutane-1,2,4-tricarboxylic acid",,O=C(O)CCC(CC(=O)O)(C(=O)O)P(=O)(O)O,S: Phosphorus,0.5854607295085007,9.0,0,,apparent,10.1016/j.watres.2023.119571,train,MG_0735
 1230,Dicrotophos,141-66-2,COP(=O)(OC)O/C(C)=C/C(=O)N(C)C,S: Phosphorus,-1.522878745280338,2.0,0,,apparent,10.1016/j.watres.2015.12.048,train,MG_0736
 1231,Tris(2-butoxyethyl) phosphate,,CCCCOCCOP(=O)(OCCOCCCC)OCCOCCCC,S: Phosphorus,0.6627578316815741,7.0,0,,measured at reported pH,10.1016/j.watres.2012.09.026,train,MG_0737
-1232,Glyphosate trianion,​1071-83-6,O=C(O)CNCP(=O)(O)O,S: Phosphorus,7.041392685,7.0,1,,species-specific,NIST,train,MG_0738
+1232,Glyphosate trianion,1071-83-6,O=C(O)CNCP(=O)(O)O,S: Phosphorus,7.041392685,7.0,1,,species-specific,NIST,train,MG_0738
 1233,Triphenyl phosphate,,O=P(Oc1ccccc1)(Oc1ccccc1)Oc1ccccc1,S: Phosphorus,-0.2856702402547669,7.0,0,22,apparent,10.1016/j.envint.2025.109709,train,MG_0739
 1234,Acephate,30560-19-1,COP(=O)(NC(C)=O)SC,S: Phosphorus,-0.638272163982407,2.0,0,,apparent,10.1016/j.watres.2015.12.048,train,MG_0740
 1235,Aminotris(methylenephosphonic acid),6419-19-8,O=P(O)(O)CN(CP(=O)(O)O)CP(=O)(O)O,S: Phosphorus,5.158362492095249,7.0,0,,apparent,10.1016/j.chemosphere.2023.139999,train,MG_0741
@@ -1239,7 +1239,7 @@
 1238,c-C6H10,110-83-8,C1=CCCCC1,T: Cyclo,6.342422681,7.0,0,,second-order (aqueous O3),NIST,train,MG_0744
 1239,cyclohexane,110-82-7,C1CCCCC1,T: Cyclo,-2.045757491,7.0,1,,second-order (aqueous O3),10.1016/j.watres.2012.06.006,train,MG_0745
 1240,1-Buten-2-ol,,C=C(O)CC,U: Alkene,4.9,7.0,1,,second-order (aqueous O3),10.1016/j.jece.2024.112473,train,MG_0746
-1241,propene,115-07-1​,C=CC,U: Alkene,5.903089987,7.0,1,,non-dissociating,10.1016/j.watres.2012.06.006,train,MG_0747
+1241,propene,115-07-1,C=CC,U: Alkene,5.903089987,7.0,1,,non-dissociating,10.1016/j.watres.2012.06.006,train,MG_0747
 1242,ethene,54509-73-8,C=C,U: Alkene,5.255272505,7.0,1,,non-dissociating,10.1016/j.watres.2012.06.006,train,MG_0748
 1243,Tetramethylethene,,CC(C)=C(C)C,U: Alkene,6.0,7.0,1,,second-order (aqueous O3),10.1016/j.jece.2024.112473,train,MG_0749
 1244,"1,3,5-Trimethylbenzene",108-67-8,Cc1cc(C)cc(C)c1,V: Residual aromatic and phenolic compounds,2.845098040014257,1.7,0,23,non-dissociating,10.1016/0043-1354(83)90098-2,train,MG_0750
@@ -1263,7 +1263,7 @@
 1262,octylphenol,27193-28-8,CCCCCCCCc1ccccc1O,V: Residual aromatic and phenolic compounds,4.636487896,7.0,1,,second-order (aqueous O3),10.1016/j.watres.2012.06.006,train,MG_0758
 1263,Benzo[a]pyrene,,c1ccc2c(c1)cc1ccc3cccc4ccc2c1c34,V: Residual aromatic and phenolic compounds,3.8750612633917,7.0,0,,measured at reported pH,10.1016/j.watres.2012.09.026,train,MG_0759
 1264,"1,2,3-Trimethylbenzene",526-73-8,Cc1cccc(C)c1C,V: Residual aromatic and phenolic compounds,2.602059991327963,1.7,0,23,non-dissociating,10.1016/0043-1354(83)90098-2,train,MG_0760
-1265,resorcinol,​108-46-3,Oc1cccc(O)c1,V: Residual aromatic and phenolic compounds,5.988558956878616,7.0,0,30,measured at reported pH,10.1021/acs.iecr.9b00337,train,MG_0761
+1265,resorcinol,108-46-3,Oc1cccc(O)c1,V: Residual aromatic and phenolic compounds,5.988558956878616,7.0,0,30,measured at reported pH,10.1021/acs.iecr.9b00337,train,MG_0761
 1266,"2,2′-Methylenebis(6-tert-butyl-4-ethylphenol)",,CCc1cc(Cc2cc(CC)cc(C(C)(C)C)c2O)c(O)c(C(C)(C)C)c1,V: Residual aromatic and phenolic compounds,6.568201724066995,7.0,0,22,apparent,10.1016/j.envint.2025.109709,train,MG_0762
 1267,Fluoranthene,,c1ccc2c(c1)-c1cccc3cccc-2c13,V: Residual aromatic and phenolic compounds,3.98,7.0,1,,second-order (aqueous O3),10.1016/j.jece.2024.112473,train,MG_0763
 1268,"1,12-Benzoperylene",,c1cc2ccc3ccc4ccc5cccc6c(c1)c2c3c4c56,V: Residual aromatic and phenolic compounds,3.92,7.0,1,,second-order (aqueous O3),10.1016/j.jece.2024.112473,train,MG_0764
@@ -1284,11 +1284,11 @@
 1283,Bisphenol B,,CCC(C)(c1ccc(O)cc1)c1ccc(O)cc1,V: Residual aromatic and phenolic compounds,9.093421685162236,12.0,0,,apparent,10.1016/j.jece.2023.110849,train,MG_0767
 1284,4-n-Nonylphenol,104-40-5,CCCCCCCCCc1ccc(O)cc1,V: Residual aromatic and phenolic compounds,4.58,5.0,0,,second-order (aqueous O3),10.1021/es068007p,test,MG_0768
 1285,Bisphenol A,,CC(C)(c1ccc(O)cc1)c1ccc(O)cc1,V: Residual aromatic and phenolic compounds,4.113943352306837,2.0,0,,measured at reported pH,10.1080/09593330309385555,test,MG_0769
-1286,bisphenol A,1980/5/7,CC(C)(c1ccc(O)cc1)c1ccc(O)cc1,V: Residual aromatic and phenolic compounds,4.049218023,3.0,0,,second-order (aqueous O3),10.1021/es803588k,train,MG_0769
-1287,bisphenol A,1980/5/7,CC(C)(c1ccc(O)cc1)c1ccc(O)cc1,V: Residual aromatic and phenolic compounds,4.973127854,5.0,0,,second-order (aqueous O3),10.1021/es803588k,test,MG_0769
-1288,bisphenol A,1980/5/7,CC(C)(c1ccc(O)cc1)c1ccc(O)cc1,V: Residual aromatic and phenolic compounds,6.035725861,7.0,0,,second-order (aqueous O3),10.1021/es803588k,train,MG_0769
-1289,bisphenol A,1980/5/7,CC(C)(c1ccc(O)cc1)c1ccc(O)cc1,V: Residual aromatic and phenolic compounds,7.414973348,8.0,0,,second-order (aqueous O3),10.1021/es803588k,test,MG_0769
-1290,bisphenol A,1980/5/7,CC(C)(c1ccc(O)cc1)c1ccc(O)cc1,V: Residual aromatic and phenolic compounds,9.53529412,11.0,0,,second-order (aqueous O3),10.1021/es803588k,train,MG_0769
+1286,bisphenol A,80-05-7,CC(C)(c1ccc(O)cc1)c1ccc(O)cc1,V: Residual aromatic and phenolic compounds,4.049218023,3.0,0,,second-order (aqueous O3),10.1080/00986445.2017.1344652,train,MG_0769
+1287,bisphenol A,80-05-7,CC(C)(c1ccc(O)cc1)c1ccc(O)cc1,V: Residual aromatic and phenolic compounds,4.973127854,5.0,0,,second-order (aqueous O3),10.1016/j.jhazmat.2009.01.133,test,MG_0769
+1288,bisphenol A,80-05-7,CC(C)(c1ccc(O)cc1)c1ccc(O)cc1,V: Residual aromatic and phenolic compounds,6.035725861,7.0,0,,second-order (aqueous O3),10.1021/es803588k,train,MG_0769
+1289,bisphenol A,80-05-7,CC(C)(c1ccc(O)cc1)c1ccc(O)cc1,V: Residual aromatic and phenolic compounds,7.414973348,8.0,0,,second-order (aqueous O3),10.1021/es803588k,test,MG_0769
+1290,bisphenol A,80-05-7,CC(C)(c1ccc(O)cc1)c1ccc(O)cc1,V: Residual aromatic and phenolic compounds,9.045322979,11.0,0,,species-specific,10.1021/es0501619,train,MG_0769
 1291,Bisphenol A,,CC(C)(c1ccc(O)cc1)c1ccc(O)cc1,V: Residual aromatic and phenolic compounds,9.204119982655923,12.0,0,,measured at reported pH,10.1080/09593330309385555,val,MG_0769
 1292,4-tert-Octylphenol,,CC(C)(C)CC(C)(C)c1ccc(O)cc1,V: Residual aromatic and phenolic compounds,6.498310553789601,7.0,0,22,apparent,10.1016/j.envint.2025.109709,train,MG_0770
 1293,C6H5OH,108-95-2,Oc1ccccc1,V: Residual aromatic and phenolic compounds,2.949390007,1.5,0,,second-order (aqueous O3),NIST,test,MG_0771
@@ -1334,7 +1334,7 @@
 1333,bisphenol F,,Oc1ccc(Cc2ccc(O)cc2)cc1,V: Residual aromatic and phenolic compounds,8.886678690759448,10.0,0,,apparent,10.1016/j.scitotenv.2022.157173,train,MG_0785
 1334,bisphenol F,,Oc1ccc(Cc2ccc(O)cc2)cc1,V: Residual aromatic and phenolic compounds,9.15432251429351,12.0,0,,apparent,10.1016/j.scitotenv.2022.157173,train,MG_0785
 1335,"1,4-C6H4(OH)2",123-31-9,Oc1ccc(O)cc1,V: Residual aromatic and phenolic compounds,6.176091259,7.0,1,,second-order (aqueous O3),NIST,train,MG_0786
-1336,4-hydroxyl phenol,123-31-9​,Oc1ccc(O)cc1,V: Residual aromatic and phenolic compounds,6.255272505103306,3.0,0,,second-order (aqueous O3),10.1039/b301980k,val,MG_0786
+1336,4-hydroxyl phenol,123-31-9,Oc1ccc(O)cc1,V: Residual aromatic and phenolic compounds,6.255272505103306,3.0,0,,second-order (aqueous O3),10.1039/b301980k,val,MG_0786
 1337,"2,3-(CH3)2C6H3OH",526-75-0,Cc1cccc(O)c1C,V: Residual aromatic and phenolic compounds,4.431363764,7.0,1,,second-order (aqueous O3),NIST,train,MG_0787
 1338,2-methyl phenol,84989-04-8,Cc1ccccc1O,V: Residual aromatic and phenolic compounds,3.141369421,7.0,0,,second-order (aqueous O3),10.1016/j.scitotenv.2020.136816,train,MG_0788
 1339,m-cresol,108-39-4,Cc1cccc(O)c1,V: Residual aromatic and phenolic compounds,6.629409599102719,7.0,0,30,measured at reported pH,10.1021/acs.iecr.9b00337,train,MG_0789
@@ -1378,11 +1378,11 @@
 1377,Bisphenol C,,Cc1cc(C(C)(C)c2ccc(O)c(C)c2)ccc1O,V: Residual aromatic and phenolic compounds,7.213074825308851,8.0,0,,apparent,10.1016/j.jece.2023.110849,test,MG_0804
 1378,Bisphenol C,,Cc1cc(C(C)(C)c2ccc(O)c(C)c2)ccc1O,V: Residual aromatic and phenolic compounds,8.897993429972562,10.0,0,,apparent,10.1016/j.jece.2023.110849,val,MG_0804
 1379,Bisphenol C,,Cc1cc(C(C)(C)c2ccc(O)c(C)c2)ccc1O,V: Residual aromatic and phenolic compounds,9.14197207590708,12.0,0,,apparent,10.1016/j.jece.2023.110849,train,MG_0804
-1380,Phenanthrene,1985/1/8,c1ccc2c(c1)ccc1ccccc12,V: Residual aromatic and phenolic compounds,4.278753601,2.2,0,,second-order (aqueous O3),NIST,val,MG_0805
-1381,Phenanthrene,1985/1/8,c1ccc2c(c1)ccc1ccccc12,V: Residual aromatic and phenolic compounds,3.77815125,3.0,0,,second-order (aqueous O3),NIST,train,MG_0805
+1380,Phenanthrene,85-01-8,c1ccc2c(c1)ccc1ccccc12,V: Residual aromatic and phenolic compounds,4.278753601,2.2,0,,second-order (aqueous O3),NIST,val,MG_0805
+1381,Phenanthrene,85-01-8,c1ccc2c(c1)ccc1ccccc12,V: Residual aromatic and phenolic compounds,3.77815125,3.0,0,,second-order (aqueous O3),NIST,train,MG_0805
 1382,Phenanthrene,85-01-8,c1ccc2c(c1)ccc1ccccc12,V: Residual aromatic and phenolic compounds,4.348538501257994,5.75,0,15,apparent,EPA/600/3-85/031,train,MG_0805
-1383,Phenanthrene,1985/1/8,c1ccc2c(c1)ccc1ccccc12,V: Residual aromatic and phenolic compounds,4.204119983,7.0,0,,second-order (aqueous O3),NIST,val,MG_0805
-1384,Phenanthrene,1985/1/8,c1ccc2c(c1)ccc1ccccc12,V: Residual aromatic and phenolic compounds,3.477121255,9.0,0,,second-order (aqueous O3),NIST,val,MG_0805
+1383,Phenanthrene,85-01-8,c1ccc2c(c1)ccc1ccccc12,V: Residual aromatic and phenolic compounds,4.204119983,7.0,0,,second-order (aqueous O3),NIST,val,MG_0805
+1384,Phenanthrene,85-01-8,c1ccc2c(c1)ccc1ccccc12,V: Residual aromatic and phenolic compounds,3.477121255,9.0,0,,second-order (aqueous O3),NIST,val,MG_0805
 1385,Ethylbenzene,100-41-4,CCc1ccccc1,V: Residual aromatic and phenolic compounds,1.146128035678238,2.0,0,23,non-dissociating,10.1016/0043-1354(83)90098-2,train,MG_0806
 1386,Toluene,108-88-3,Cc1ccccc1,V: Residual aromatic and phenolic compounds,1.146128035678238,1.7,0,23,non-dissociating,10.1016/0043-1354(83)90098-2,test,MG_0807
 1387,Toluene,108-88-3,Cc1ccccc1,V: Residual aromatic and phenolic compounds,1.466125870418199,2.0,0,25,apparent,EPA/600/3-85/031,train,MG_0807
@@ -1411,7 +1411,7 @@
 1410,Pyridine,,c1ccncc1,W: Six-membered N heteroaromatics,0.477121,7.0,0,,species-specific,10.1016/j.jece.2024.112473,val,MG_0818
 1411,Desacetylbisacodyl,,Oc1ccc(C(c2ccc(O)cc2)c2ccccn2)cc1,W: Six-membered N heteroaromatics,6.352182518111363,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0819
 1412,phenazine,92-82-0,c1ccc2nc3ccccc3nc2c1,W: Six-membered N heteroaromatics,2.298853076,3.0,0,,second-order (aqueous O3),10.1080/01919510208901618,train,MG_0820
-1413,phenanthrydine,229-87-8​,c1ccc2c(c1)cnc1ccccc12,W: Six-membered N heteroaromatics,0.50242712,3.0,0,,second-order (aqueous O3),10.1080/01919510208901618,train,MG_0821
+1413,phenanthrydine,229-87-8,c1ccc2c(c1)cnc1ccccc12,W: Six-membered N heteroaromatics,0.50242712,3.0,0,,second-order (aqueous O3),10.1080/01919510208901618,train,MG_0821
 1414,Thymine,,Cc1c[nH]c(=O)[nH]c1=O,W: Six-membered N heteroaromatics,4.3,7.0,1,,second-order (aqueous O3),10.1016/j.jece.2024.112473,train,MG_0822
 1415,6-Methyluracil,,Cc1cc(=O)[nH]c(=O)[nH]1,W: Six-membered N heteroaromatics,2.15,7.0,1,,second-order (aqueous O3),10.1016/j.jece.2024.112473,train,MG_0823
 1416,Diquat,2764-72-9,c1cc[n+]2c(c1)-c1cccc[n+]1CC2,W: Six-membered N heteroaromatics,-0.22184875,3.1,0,,second-order (aqueous O3),NIST,train,MG_0824
@@ -1503,7 +1503,7 @@
 1502,Aldicarb,,CNC(=O)O/N=C/C(C)(C)SC,P: Amide,6.0,7.0,0,23,apparent,10.1016/j.watres.2025.124649,train,MG_0600
 1503,Lamotrigine,,Nc1nnc(-c2cccc(Cl)c2Cl)c(N)n1,Q: Amine,1.232996110392154,7.0,0,22,apparent,10.1021/acs.est.5c08128,train,MG_0876
 1504,phenol,,Oc1ccccc1,V: Residual aromatic and phenolic compounds,6.704150516839799,7.0,0,30,measured at reported pH,10.1021/acs.iecr.9b00337,train,MG_0771
-1505,p-cresol,​14609-74-6,Cc1ccc(O)cc1,V: Residual aromatic and phenolic compounds,6.865103974641128,7.0,0,30,measured at reported pH,10.1021/acs.iecr.9b00337,train,MG_0773
+1505,p-cresol,106-44-5,Cc1ccc(O)cc1,V: Residual aromatic and phenolic compounds,6.865103974641128,7.0,0,30,measured at reported pH,10.1021/acs.iecr.9b00337,train,MG_0773
 1506,1H-benzotriazole,95-14-7,c1ccc2[nH]nnc2c1,Z: Five-membered N heteroaromatics (>=2 N),1.555470169,7.0,0,,second-order (aqueous O3),10.1016/j.watres.2011.01.022,val,MG_0846
 1507,antipyrine,60-80-0,Cc1cc(=O)n(-c2ccccc2)n1C,Z: Five-membered N heteroaromatics (>=2 N),5.79,7.0,0,,second-order (aqueous O3),10.1016/j.scitotenv.2020.136816,train,MG_0877
 1508,microcystin-LW,,C=C1C(=O)N[C@H](C)C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C(=O)O)[C@H](C)C(=O)N[C@@H](Cc2c[nH]c3ccccc23)C(=O)N[C@@H](/C=C/C(C)=C/[C@H](C)[C@H](Cc2ccccc2)OC)[C@H](C)C(=O)N[C@@H](C(=O)O)CCC(=O)N1C,I: Dicarboxylic,6.785329835011,7.2,0,,second-order (aqueous O3),10.1016/j.watres.2022.118053,train,MG_0878
@@ -1525,7 +1525,7 @@
 1524,4-n-nonylphenol,,CCCCCCCCCc1ccc(O)cc1,V: Residual aromatic and phenolic compounds,5.94398,7.0,1,,second-order (aqueous O3),10.1016/j.jece.2024.112473,train,MG_0768
 1525,estriol-non-dissociated,50-27-1,C[C@]12CC[C@@H]3c4ccc(O)cc4CC[C@H]3[C@@H]1C[C@@H](O)[C@@H]2O,C: Diol,6.532864116,7.0,1,,second-order (aqueous O3),10.1016/j.watres.2012.06.006,train,MG_0879
 1526,acrylic acid (anion),,C=CC(=O)[O-],H: Carboxyl,5.20412,7.0,1,,species-specific,10.1016/j.jece.2024.112473,train,MG_0880
-1527,methacrylic acid (anion),18358-13-9​,C=C(C)C(=O)[O-],H: Carboxyl,6.568201724,7.0,1,,species-specific,10.1016/j.watres.2012.06.006,train,MG_0881
+1527,methacrylic acid (anion),18358-13-9,C=C(C)C(=O)[O-],H: Carboxyl,6.568201724,7.0,1,,species-specific,10.1016/j.watres.2012.06.006,train,MG_0881
 1528,4-methoxy cinnamic acid (anion),,COc1ccc(/C=C/C(=O)[O-])cc1,H: Carboxyl,5.832509,7.0,1,,species-specific,10.1016/j.jece.2024.112473,train,MG_0882
 1529,"2-sec-butyl-4,6-dinitrophenoxide",530-17-6,CCC(C)c1cc([N+](=O)[O-])cc([N+](=O)[O-])c1[O-],O: Nitro,5.176091259,7.0,1,,species-specific,NIST,train,MG_0883
 1530,DABCO-H+,,C1C[NH+]2CCN1CC2,Q: Amine,3.544068,7.0,1,,species-specific,10.1016/j.jece.2024.112473,train,MG_0884
